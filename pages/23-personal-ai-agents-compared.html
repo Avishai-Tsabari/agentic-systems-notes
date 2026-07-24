@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>אקוסיסטם ה-Claw: 12 סוכנים אישיים תחת הסכין · מיכאל ליבשיץ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article-style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <span><a href="../index.html">→ חזרה לאינדקס</a> <span class="dot">●</span> michaellivs.com</span>
+      <span>22 בפברואר 2026</span>
+    </div>
+    <div class="hero">
+      <span class="hero-kicker">מיפוי האקוסיסטם<span class="sep">●</span>מאמר 23 מתוך 31</span>
+      <h1>אקוסיסטם ה-<em>Claw</em>: ‏12 סוכנים אישיים תחת הסכין</h1>
+      <div class="hero-en">The Claw ecosystem: 12 personal agents, dissected</div>
+      <p class="hero-sub">סוכנים אישיים — עוזרים self-hosted שרצים 24/7 דרך WhatsApp או Telegram, עם זיכרון, משימות מתוזמנות וגישה לכלים — הפכו לקטגוריה בתוך שלושה חודשים. הצלחת OpenClaw (217K כוכבים) הולידה אקוסיסטם של 12 חלופות, כל אחת עם הימור ארכיטקטוני שונה על רתמה, סנדבוקס, זיכרון וחומרה.</p>
+      <div class="hero-stats">
+        <div class="stat"><b>217K</b><span>כוכבים ל-OpenClaw</span></div>
+        <div class="stat"><b>20</b><span>פרויקטים ב-7 שפות ב-3 חודשים</span></div>
+        <div class="stat"><b>5$</b><span>שבב ESP32 שמריץ סוכן</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>קטגוריה שנולדה בשלושה חודשים</h2></div>
+    <p>לפני שלושה חודשים סוכנים אישיים לא היו קטגוריה; היום יש עשרים, והגדול שבהם מחזיק 217 אלף כוכבי GitHub. הממשק העיקרי הוא אפליקציית צ'אט, וזה משנה הכול: פלטפורמות צ'אט מציגות רק טקסט, ולכן <b>עקבות הקריאות לכלים נעלמים</b> — כל הפרויקטים הם מטבעם "traceless". מודל האמון עובר מ<b>שקיפות תהליך</b> (כמו הפרימיטיבים הגלויים של Claude Code) ל<b>אמינות תוצאה</b>: אתה בוטח בתשובה, לא בדרך שאליה הגיעו.</p>
+  </section>
+
+  <div class="pull">"מודל האמון שונה. אתה בוטח בתוצאה, לא בתהליך."<small>"The trust model is different. You trust the outcome, not the process."</small></div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>שלוש אסטרטגיות ארכיטקטוניות</h2></div>
+    <p>שנים-עשר הפרויקטים מתחלקים לשלוש גישות לשאלה "מאיפה מגיעה לולאת הסוכן":</p>
+    <ul>
+      <li><b>הטמעת רתמה קיימת:</b> OpenClaw מייבא <code>createAgentSession()</code> מ-Pi, מכבה את ברירות המחדל שלו ומזריק 25 כלים משלו. הגמישות עולה בטוקנים — issue אמיתי ב-GitHub תיאר שריפה של 50$ ליום. Spacebot עוטף את Rig באופן דומה.</li>
+      <li><b>Shell-out לסוכן CLI:</b> TinyClaw פשוט מזמן תת-תהליכים של Claude Code או Codex CLI דרך <code>spawn('claude', ['--dangerously-skip-permissions', ...])</code> — אפס תלויות SDK, רק קריאות CLI ופענוח stdout.</li>
+      <li><b>בנייה מאפס:</b> שבעה פרויקטים (nanobot, ZeroClaw, PicoClaw, MimiClaw, NullClaw, Moltis, ZeptoClaw) כתבו לולאת סוכן משלהם. MimiClaw מריץ לולאת ReAct ב-C טהור על מיקרו-בקר.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>עלות, אימות ואבטחה שהיא בעיקר תיאטרון</h2></div>
+    <p>הגמישות של OpenClaw (model-agnostic, כל ספק LLM) יוצרת חשיפה לחיוב לפי שימוש. NanoClaw פותר את זה אחרת: הוא מטמיע את <code>Claude Agent SDK</code> בקונטיינרים מבודדים (אחד לכל קבוצת WhatsApp) ומשתמש ב-<code>CLAUDE_CODE_OAUTH_TOKEN</code> מבוסס-מנוי — 20$ לחודש קבוע, בלי הפתעות של 50$. לגבי אבטחה, המחבר מחלק את השדה לארבע רמות: <b>בידוד אמיתי</b> (IronClaw ו-Moltis ב-WASM, NanoClaw ב-Docker), <b>קונטיינרים אופציונליים</b> (OpenClaw, ZeroClaw — כבויים כברירת מחדל), <b>regex ותפילות</b> (nanobot, PicoClaw — חסימת <code>rm -rf</code>), ו<b>כלום</b> (TinyClaw, Spacebot). בקצרה: אבטחה נשארת תיאטרון ברוב המימושים.</p>
+    <div class="fact-box">
+      <h4>מספרים וממצאים</h4>
+      <ul>
+        <li>יחס כוכבים פלטפורמה/תשתית: OpenClaw (217K) רץ על Pi (6.6K) — יחס של פי 33</li>
+        <li>מהירות אימוץ: ZeroClaw 16.7K כוכבים ב-9 ימים; nanobot 23K ב-20 יום</li>
+        <li>Moltis: אפס קוד Rust לא-בטוח, 2,300+ טסטים; ZeptoClaw: בינארי 4MB</li>
+        <li>NullClaw: בינארי 678KB, רץ על לוחות עם ~1MB RAM (Zig)</li>
+        <li>חזית החומרה: MimiClaw על ESP32-S3 ב-5$, 0.5W, Telegram דרך WiFi</li>
+        <li>כל מי שמימש חיפוש התכנס ל-hybrid BM25 + vector — אף אחד לא vector טהור</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>חזית החומרה: אילוצים שמייצרים ארכיטקטורה טובה</h2></div>
+    <p>קבוצת פרויקטים שלמה עברה לקצה החומרתי: MimiClaw (שבב 5$ ב-C), PicoClaw (לוחות RISC-V ב-10$ עם כלי חומרה דרך I2C/SPI), NullClaw (לוחות ARM ב-5$, בינארי 678KB ב-Zig), ו-ZeroClaw עם crate לערכות רובוטיקה. הם פותרים בעיה אחרת: עלות בסנטים, חשמל בחצאי-ואט, אמינות דרך ביטול מערכת ההפעלה (אין מה לבודד כשאין OS). המחבר מציין שפיטר שטיינברגר הצטרף ל-OpenAI שבוע אחרי הניתוח — ו-"OpenClaw model-agnostic... נורא לחברה שמוכרת טוקני API".</p>
+  </section>
+
+  <div class="pull">"אילוצים נוטים לייצר ארכיטקטורות טובות יותר."<small>"Constraints tend to produce better architectures."</small></div>
+
+  <div class="takeaways">
+    <h3>מה לקחת מכאן</h3>
+    <ol>
+      <li>סוכן אישי = self-hosted, 24/7, דרך צ'אט, עם זיכרון ומשימות — קטגוריה שנולדה בשלושה חודשים.</li>
+      <li>שלוש דרכים לבנות: הטמעת רתמה (Pi/Rig/Agent SDK), עטיפת סוכן CLI, או לולאה מאפס.</li>
+      <li>ממשק צ'אט הופך את הכול ל-traceless — אתה בוטח בתוצאה, לא בתהליך.</li>
+      <li>עלות ואימות הם הימור מרכזי: OpenClaw שורף לפי שימוש, NanoClaw קבוע ב-20$ עם מנוי.</li>
+      <li>אבטחה היא בעיקר תיאטרון; דווקא פרויקטי החומרה המוגבלים מייצרים את הארכיטקטורות המשמעתיות ביותר.</li>
+    </ol>
+  </div>
+
+  <div class="pagenav">
+    <a href="22-cli-coding-agents-compared.html"><span class="label">→ הקודם</span>כל סוכני הקוד לטרמינל</a>
+    <a href="24-three-ways-to-extend-an-agent-harness.html"><span class="label">הבא ←</span>איך רתמות צומחות</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="display">מיכאל ליבשיץ · סוכני AI</div>
+      <small>סוכם ותורגם לעברית · יולי 2026</small>
+    </div>
+    <div><a href="https://michaellivs.com/blog/personal-ai-agents-compared/">למאמר המקורי באנגלית ←</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

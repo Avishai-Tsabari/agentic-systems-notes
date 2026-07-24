@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>להנדסת הקשר אין מנוע · מיכאל ליבשיץ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article-style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <span><a href="../index.html">→ חזרה לאינדקס</a> <span class="dot">●</span> michaellivs.com</span>
+      <span>19 בדצמבר 2025</span>
+    </div>
+    <div class="hero">
+      <span class="hero-kicker">היסודות · אנטומיה ורתמה<span class="sep">●</span>מאמר 3 מתוך 31</span>
+      <h1>להנדסת הקשר <em>אין מנוע</em></h1>
+      <div class="hero-en">Context Engineering Has No Engine</div>
+      <p class="hero-sub">כולם מדברים על "הנדסת הקשר", אבל בפועל היא מסתכמת בשרשור מחרוזות לפרומפט. המאמר טוען שהתחום זקוק לספסיפיקציה ותשתית של ממש — ומשרטט ארכיטקטורה של "מנוע הקשר": זרם אירועים, מנוע חוקים, תור הזרקה ורנדרר.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>הבעיה: דיסציפלינה בלי הנדסה</h2></div>
+    <p>המפתחים מתלבטים בלי סוף על השאלה <b>איזה</b> הקשר להזריק למודל — אבל <b>המכניקה</b> של ההזרקה נשארת מאולתרת: מחרוזות משורשרות לפרומפט, תוצאות כלים מודבקות בסוף איך שיוצא. הפריימוורקים מגדירים היטב איך עובדת לולאת הכלים — קריאה, פרסור, טיפול בשגיאות — אבל נקודות הזרקת ההקשר? לא מוגדרות. וזה מוזר, כי לכל שיחה יש בדיוק אותה צורה סטנדרטית: הודעת מערכת ← הודעת משתמש ← assistant עם קריאות כלים ותגובות. יש מבנה קבוע, אבל אין שום ספסיפיקציה איך הקשר מרונדר בכל נקודה בו.</p>
+  </section>
+
+  <div class="pull">"כולם אומרים 'הנדסת הקשר', אבל אף אחד לא מגדיר מה זה בעצם אומר."<small>"Everyone says 'context engineering' but nobody specifies what that actually means."</small></div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>רכיבי הקשר ניתנים-לרינדור</h2></div>
+    <p>נקודת המוצא של המנוע: להפריד בין הקהלים של פלט הכלי. במקום לערבב את מה שה-UI צריך עם מה שהמודל צריך, פרוטוקול נכון מפריד שלוש שכבות: <b>נתונים מובנים</b> (<code>JSON</code>) ל-UI וללוגים; <b>רינדור למודל</b> בפורמט שמודלים מבינים טוב — markdown, XML או פרוזה; ו<b>תזכורות מערכת</b> כמטא-דאטה שמוצמד לתוצאה. המחבר מציין ש-<code>Vercel AI SDK</code> כבר כולל את <code>toModelOutput</code> — אבל זה נשאר "one-off" נקודתי, בלי סטנדרטיזציה רוחבית.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>שיחות שאילתות והזרקה תגובתית</h2></div>
+    <p>הרעיון השני: להתייחס להיסטוריית השיחה כ<b>זרם אירועים</b> — append-only ובלתי-ניתן לשינוי, בדיוק כמו ב-event sourcing. מעליו בונים materialized views שעונות על שאלות קריטיות: אילו כלים נכשלים שוב ושוב? האם המודל בלולאה? אילו ישויות הוזכרו? במקום bookkeeping מפוזר בקוד — שאילתות דקלרטיביות.</p>
+    <p>מעל השאילתות יושבים <b>חוקים תגובתיים</b> בשני טעמים:</p>
+    <ul>
+      <li><b>מבוססי-מצב (state-based):</b> נורים כשהשיחה עונה על תנאי — כשלים רצופים, שינוי נושא, לחץ על חלון ההקשר.</li>
+      <li><b>קשורי-כלי (tool-bound):</b> מוצמדים לכלי ספציפי ונורים כשהוא מופעל.</li>
+    </ul>
+    <p>התזכורות שנוצרות לא נורות מיד: הן מצטברות ב<b>תור הזרקה</b> שמנהל תעדוף, איגוד ודה-דופליקציה, ומרוקן את עצמו אסטרטגית בנקודות גבול של השיחה.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>ארכיטקטורת המנוע והקריאה לקהילה</h2></div>
+    <p>המנוע המלא הוא middleware אגנוסטי לפריימוורק שצופה בזרם השיחה — עובד באותה מידה עם <code>LangChain</code>, <code>CrewAI</code> או קריאות API גולמיות. צינור העיבוד פשוט וברור, וכולו ניתן להרחבה דרך <code>hooks</code>: הליבה מספקת פרימיטיבים, והמפתחים מממשים דפוסים משלהם.</p>
+    <div class="fact-box">
+      <h4>צינור העיבוד של המנוע</h4>
+      <ul>
+        <li><b>Event Store</b> — השיחה כזרם אירועים בלתי-משתנה</li>
+        <li><b>Rule Engine</b> — חוקים מבוססי-מצב וקשורי-כלי שמזהים תנאים</li>
+        <li><b>Queue Manager</b> — תעדוף, איגוד ודה-דופליקציה של הזרקות</li>
+        <li><b>Renderer</b> — רינדור ההקשר בפורמט הנכון בנקודה הנכונה</li>
+        <li>קוד פתוח: <b>github.com/Michaelliv/context-engine</b> — קריאה פתוחה לפידבק</li>
+      </ul>
+    </div>
+    <p>המאמר נחתם בקריאה פתוחה: זו הזמנה לקהילה לעצב יחד את הסטנדרט החסר, לא מוצר מוגמר.</p>
+  </section>
+
+  <div class="takeaways">
+    <h3>מה לקחת מכאן</h3>
+    <ol>
+      <li>אם ה"הנדסה" שלכם היא שרשור מחרוזות — אין לכם הנדסת הקשר, יש לכם אלתור.</li>
+      <li>הפרידו שלוש שכבות בכל פלט כלי: JSON למכונה, רינדור למודל, ותזכורות כמטא-דאטה.</li>
+      <li>שמרו את השיחה כזרם אירועים append-only ושאלו עליו שאילתות במקום לנהל דגלים מפוזרים.</li>
+      <li>הזרקת הקשר צריכה להיות תגובתית — חוקים שנורים לפי מצב השיחה או הפעלת כלי, דרך תור עם תעדוף ודה-דופליקציה.</li>
+      <li>בנו את זה כ-middleware אגנוסטי: Event Store → Rule Engine → Queue → Renderer.</li>
+    </ol>
+  </div>
+
+  <div class="pagenav">
+    <a href="02-agent-harness.html"><span class="label">→ הקודם</span>רתמת הסוכן</a>
+    <a href="04-system-reminders-steering-agents.html"><span class="label">הבא ←</span>תזכורות מערכת</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="display">מיכאל ליבשיץ · סוכני AI</div>
+      <small>סוכם ותורגם לעברית · יולי 2026</small>
+    </div>
+    <div><a href="https://michaellivs.com/blog/context-engineering-open-call/">למאמר המקורי באנגלית ←</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

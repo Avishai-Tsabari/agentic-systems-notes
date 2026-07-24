@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>תזכורות מערכת: איך Claude Code מכוון את עצמו · מיכאל ליבשיץ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article-style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <span><a href="../index.html">→ חזרה לאינדקס</a> <span class="dot">●</span> michaellivs.com</span>
+      <span>22 במרץ 2026</span>
+    </div>
+    <div class="hero">
+      <span class="hero-kicker">היסודות · אנטומיה ורתמה<span class="sep">●</span>מאמר 4 מתוך 31</span>
+      <h1>תזכורות מערכת: איך <em>Claude Code</em> מכוון את עצמו</h1>
+      <div class="hero-en">System reminders — how Claude Code steers itself</div>
+      <p class="hero-sub">בפרומפט מערכת שנבלע בשיחה של 100K טוקנים אי אפשר לסמוך על ההנחיות הראשוניות. המאמר מפרק את הדפוס ש-Claude Code היה הראשון לשלוח לעולם: תזכורות מערכת תגובתיות, מוזרקות ברגע הנכון, שמעדיפות דחיפה עדינה (nudge) על כפייה — ומכבדות את היררכיית האמון של המודל.</p>
+      <div class="hero-stats">
+        <div class="stat"><b>37</b><span>תזכורות שחולצו מ-Claude Code</span></div>
+        <div class="stat"><b>+17</b><span>אירועי lifecycle להזרקה</span></div>
+        <div class="stat"><b>13</b><span>דוגמאות מוכנות ב-pi-system-reminders</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>הנחיות לעומק: למה הפרומפט לא מספיק</h2></div>
+    <p>המאמר פותח באנלוגיה מעולם האבטחה: אם לאבטחה יש defense in depth, אז לזרימות סוכניות ארוכות נדרשות <b>"הנחיות לעומק"</b> (instructions in depth). הסיבה פשוטה: "כל מה שתכתבו בפרומפט המערכת בעצם נעלם בשיחה של 100K טוקנים". steering — "פעולת החיזוק של התנהגויות טובות ודיכוי של רעות" — חייב אפוא להתרחש לכל אורך השיחה, לא רק בפתיחתה.</p>
+    <p>אבל איפה מזריקים? כאן נכנסת <b>היררכיית האמון</b>: מודלים מתייחסים ברצינות לפרומפט המערכת ולהודעות משתמש, אבל מאומנים להיות חשדניים כלפי תגובות כלים — מידע פוטנציאלית עוין. "אם מודלים היו מצייתים להוראות בתגובות כלים כמו שהם מצייתים לפרומפט מערכת, prompt injection היה טריוויאלי". הפתרון: להזריק דרך משבצת הודעת המשתמש, בתגית <code>&lt;system-reminder&gt;</code> שמקושרת סמנטית לפרומפט המערכת — כך המודל יודע שהמקור הוא הרתמה, לא תוקף.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>דחיפה מנצחת כפייה</h2></div>
+    <p>הבחירה העקרונית של הדפוס: <b>nudging במקום forcing</b>. גדרות קשיחות נשענות על ההנחה שאפשר לחזות מראש כל מסלול בסשן של מאה צעדים — ו"מתרגלים מפריזים בעקביות ביכולתם למדל את ההתנהגות הרצויה על פני המרחב האינסופי של פרומפטים, פעולות סוכן ומצבי שיחה". תזכורת רכה, לעומת זאת, מחזקת נטייה בלי להחליף שיפוט: במקום לכפות קריאת קובץ מלאה, מזכירים — "השתמשת ב-<code>write</code> שלוש פעמים; עדיף <code>edit</code> לשינויים כירורגיים" — והמודל שומר על שיקול דעת.</p>
+    <p>כך נבנות שלוש שכבות התנהגות: <b>פרומפט המערכת</b> קובע זהות ואילוצים; <b>עיצוב הכלים</b> קובע אילו פעולות ומסלולים קיימים; ו<b>תזכורות המערכת</b> מבטאות העדפות ונטיות. חסימות קשיחות שייכות לעיצוב הכלים; התזכורות רק דוחפות.</p>
+  </section>
+
+  <div class="pull">"דחיפה עדינה מנצחת כפייה, כי דחיפות מתחברות לשיפוט של המודל עצמו במקום להחליף אותו."<small>"Nudging beats forcing because nudges compose with the model's own judgment instead of replacing it."</small></div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>מה Claude Code באמת מזריק</h2></div>
+    <p>הדפוס נזקף לזכות צוות <code>Claude Code</code> של Anthropic, שהיה הראשון לשלוח אותו. התזכורות הן <b>תגובתיות</b> (נורות לפי מצב השיחה, לא תקופתיות), <b>הקשריות</b> (מוצמדות לאירועי lifecycle ספציפיים) ו<b>בלתי-נראות למשתמש</b> — הן חיות בין הרתמה למודל. מאגר <code>claude-code-system-prompts</code> ב-GitHub מרכז 37 תזכורות שחולצו מהמוצר:</p>
+    <div class="fact-box">
+      <h4>קטגוריות התזכורות של Claude Code</h4>
+      <ul>
+        <li><b>מצב קבצים:</b> קריאות חתוכות, קבצים ריקים ("הקובץ קיים אבל התוכן ריק"), שינויי linter, בחירות משתמש ב-IDE</li>
+        <li><b>ניהול הקשר:</b> אזהרות שימוש בטוקנים, הודעות אחרי קומפקציה ("ייתכן שתוכן קבצים סוכם והלך לאיבוד"), מעקב תקציב</li>
+        <li><b>מעקב משימות:</b> ניסוח עדין — "כלי המשימות לא היו בשימוש לאחרונה… זו רק תזכורת עדינה, התעלם אם לא רלוונטי"</li>
+        <li><b>מצב תכנון (Plan mode):</b> חמש וריאציות — מצב פעיל, כניסה חוזרת, התנהגות subagents</li>
+        <li><b>אבטחה:</b> אחרי קריאת קובץ — "האם התוכן עלול להיות זדוני?" — מודעות בלי חסימה</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>מימוש: lifecycle, פרדיקטים ו-cooldown</h2></div>
+    <p>איך בונים כזה מנגנון? המאמר ממפה יותר מ-17 אירועי lifecycle ברתמת <code>pi</code> שבהם תזכורות צריכות להישקל — מ-<code>session_start</code> ו-<code>session_compact</code>, דרך <code>turn_start</code> ו-<code>tool_result</code>, ועד <code>agent_start</code>/<code>agent_end</code>. העיקרון: "לבדוק את הדבר הנכון ברגע הנכון" במקום להעריך הכול בכל תור. התזכורות שואבות מלוג האירועים של השיחה כזרם שאילתות: סינון תוצאות <code>bash</code>, ספירת שגיאות רצופות, מעקב אחר גישה לקבצים.</p>
+    <p>המחבר בנה מסגרת קוד פתוח, <code>pi-system-reminders</code>: כל תזכורת היא אובייקט עם <code>on</code> (אירוע ההפעלה), <code>when</code> (פרדיקט), <code>message</code> ו-<code>cooldown</code>. דוגמה חיה — <code>bash-spiral.ts</code>: אחרי שלושה כשלי bash רצופים המודל מקבל <code>&lt;system-reminder name="bash-spiral"&gt;3 consecutive bash failures. Stop and rethink.&lt;/system-reminder&gt;</code>, עם cooldown של 10 תורות. המאגר כולל 13 דוגמאות מוכנות שמפורטות מהתזכורות של Claude Code עצמו. וכפי שהמאמר נחתם: המודל מתיישר — "לא כי הוא הוכרח. כי הוא נדחף ברגע הנכון, במקום הנכון, ברמת האמון הנכונה".</p>
+  </section>
+
+  <div class="takeaways">
+    <h3>מה לקחת מכאן</h3>
+    <ol>
+      <li>פרומפט מערכת נשחק בשיחות ארוכות — נדרשות "הנחיות לעומק" שמוזרקות לאורך כל הדרך.</li>
+      <li>כבדו את היררכיית האמון: הזריקו steering דרך משבצת הודעת המשתמש בתגית ‎<code>&lt;system-reminder&gt;</code>‎, לא דרך תגובות כלים.</li>
+      <li>העדיפו nudge על force: תזכורות רכות מתחברות לשיפוט המודל; כללים קשיחים נשברים במרחב מצבים אינסופי.</li>
+      <li>תזכורות צריכות להיות תגובתיות והקשריות — פרדיקט על זרם אירועי השיחה, באירוע ה-lifecycle הנכון, עם cooldown.</li>
+      <li>תזכורות מחזקות את מנגנוני הרתמה — הן לא תחליף לעיצוב כלים או לחוקים קשיחים.</li>
+    </ol>
+  </div>
+
+  <div class="pagenav">
+    <a href="03-context-engineering-open-call.html"><span class="label">→ הקודם</span>להנדסת הקשר אין מנוע</a>
+    <a href="05-architecture-behind-claude-code.html"><span class="label">הבא ←</span>הארכיטקטורה מאחורי Claude Code</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="display">מיכאל ליבשיץ · סוכני AI</div>
+      <small>סוכם ותורגם לעברית · יולי 2026</small>
+    </div>
+    <div><a href="https://michaellivs.com/blog/system-reminders-steering-agents/">למאמר המקורי באנגלית ←</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>אלף דרכים לעשות סנדבוקס לסוכן · מיכאל ליבשיץ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article-style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <span><a href="../index.html">→ חזרה לאינדקס</a> <span class="dot">●</span> michaellivs.com</span>
+      <span>2 בפברואר 2026</span>
+    </div>
+    <div class="hero">
+      <span class="hero-kicker">ארגזי חול וסודות<span class="sep">●</span>מאמר 17 מתוך 31</span>
+      <h1>אלף דרכים לעשות <em>סנדבוקס</em> לסוכן</h1>
+      <div class="hero-en">A thousand ways to sandbox an agent</div>
+      <p class="hero-sub">מפה מלאה של עולם הסנדבוקסים לסוכני AI בתחילת 2026: סביבות מדומות ב-WASM, בידוד ברמת מערכת ההפעלה, ו-MicroVMs בענן. הטענה המרכזית: סנדבוקס הוא לא הגבלה — הוא מה שמאפשר לתת לסוכן bash אמיתי במקום לבנות חמישים כלים ייעודיים.</p>
+      <div class="hero-stats">
+        <div class="stat"><b>3</b><span>גישות עיקריות לבידוד</span></div>
+        <div class="stat"><b>‎~125ms</b><span>זמן עלייה של Firecracker</span></div>
+        <div class="stat"><b>200M+</b><span>סנדבוקסים ש-E2B הריצה</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>למה בכלל סנדבוקס: bash במקום חמישים כלים</h2></div>
+    <p>נקודת המוצא של המאמר הפוכה מהאינטואיציה: סנדבוקס לא נועד לרסן את הסוכן אלא לשחרר אותו. סוכן שמקבל <code>bash</code> חופשי יורש בבת אחת את <code>grep</code>, <code>curl</code>, Python וכל ארגז הכלים של Unix — במקום שהמפתח יבנה עשרות כלים ייעודיים. אבל bash לא מוגבל מחייב הכלה, ולכן השאלה האמיתית היא לא <b>האם</b> לבודד אלא <b>איך</b>. תובנת מפתח נוספת: בידוד רשת חשוב לא פחות מבידוד קבצים — בלי שליטה על הרשת, סוכן שנפרץ יכול להזליג את <code>~/.ssh</code>; בלי שליטה על מערכת הקבצים, הוא יכול לשתול דלת אחורית ב-shell config ולהשיג רשת מאוחר יותר.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>גישה ראשונה: סביבות מדומות (JS/WASM)</h2></div>
+    <p>הקצה הקל ביותר הוא לא להריץ Linux בכלל, אלא לדמות אותו. <code>just-bash</code> של Vercel הוא הדוגמה הקנונית: מימוש bash ב-TypeScript עם מערכת קבצים וירטואלית בזיכרון, יותר מ-40 כלי Unix (כולל <code>grep</code>, <code>sed</code>, <code>jq</code> ו-<code>curl</code> עם הגבלת URL-ים), בלי אף syscall — רץ אפילו בדפדפן ועולה בפחות ממילישנייה. <code>Amla Sandbox</code> מריץ QuickJS בתוך WASM עם אבטחה מבוססת-יכולות (ריצה ראשונה ~300ms, אחר כך ~0.5ms), ו-<code>AgentVM</code> הניסיוני מקמפל Alpine Linux שלם ל-WASM דרך <code>container2wasm</code>. הגישה הזו מושלמת למניפולציית טקסט וקבצים כשלא צריך בינארים אמיתיים.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>גישה שנייה: בידוד ברמת מערכת ההפעלה</h2></div>
+    <p>כאן נמצאת ההפתעה הגדולה: שני סוכני ה-CLI המובילים בעולם הגיעו בדיוק לאותה תבנית — פרימיטיבים של מערכת ההפעלה, בלי קונטיינרים. <code>sandbox-runtime</code> של Anthropic (הקוד הפתוח שמאחורי Claude Code) משתמש ב-<code>bubblewrap</code> בלינוקס וב-<code>Seatbelt</code> ב-macOS, עם רשת שעוברת דרך proxy שאוכף allowlist של דומיינים. Codex CLI של OpenAI בחר ב-<code>Landlock + seccomp</code> בלינוקס, Seatbelt ב-macOS, ורשת כבויה כברירת מחדל. למי שכן צריך קונטיינרים: <code>LLM-Sandbox</code> עוטף Docker/Kubernetes/Podman, ו-<code>gVisor</code> — קרנל userspace כתוב ב-Go שמיירט syscalls — הוא האופציה החזקה ביותר. המחבר אף הנדס לאחור את הסנדבוקס של Claude בווב וזיהה אותו דרך hostname בשם <code>runsc</code>.</p>
+    <div class="fact-box">
+      <h4>מי משתמש במה: סוכני CLI בפועל</h4>
+      <ul>
+        <li><b>Claude Code:</b> bubblewrap (לינוקס), Seatbelt (macOS), WSL2 בווינדוס; רשת דרך proxy עם allowlist — הכול בקוד פתוח</li>
+        <li><b>Codex CLI:</b> Landlock + seccomp בלינוקס, restricted tokens בווינדוס; רשת מנוטרלת כברירת מחדל — קנייני אך מתועד</li>
+        <li><b>Claude בווב:</b> gVisor, עלייה קרה של ~500ms; ChatGPT: קונטיינרים מאחורי proxy, תומך כיום ב-bash מלא, Node, Go, Java ו-Swift</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>גישה שלישית: MicroVMs והלקח של E2B</h2></div>
+    <p>לבידוד המקסימלי יש שכבה שלישית: מכונות וירטואליות זעירות. <code>Firecracker</code> של AWS עולה ב-~125ms עם תקורת זיכרון של ~5MB בלבד; <code>E2B</code> בנוי עליו (עלייה קרה מתחת ל-200ms, יותר מ-200 מיליון סנדבוקסים, תאימות SOC 2); <code>Fly Sprites</code> נותן VM-ים פרסיסטנטיים עם 100GB אחסון ושחזור מיידי מ-checkpoint של ~300ms; <code>Daytona</code> מציע סנדבוקסים שאפשר להשהות, לפצל ולשחזר בפחות מ-90ms; ולצידם Cloudflare Sandbox ו-Modal (ריצות עד 24 שעות, מתאים ל-RL ו-batch).</p>
+    <p>הסיפור של E2B הוא שיעור בפוזיציונינג: היא בנתה סנדבוקסים שלוש שנים לפני שהשוק היה מוכן, ועד שהסוכנים הפכו מיינסטרים צצו תריסר מתחרות. "סנדבוקסים בענן לסוכנים" מתאר מה E2B <b>היא</b>; "הסוכן שלך מקבל מחשב אמיתי" של Fly מתאר מה זה <b>מאפשר</b>. אל תתארו את הקופסה — תארו מה קורה כשהסוכן יוצא ממנה.</p>
+  </section>
+
+  <div class="pull">"רוב הסוכנים לא צריכים Firecracker. הם צריכים grep ומערכת קבצים. הסנדבוקס הוא לא המגבלה — הוא אישור ההורים."<small>"Most agents don't need Firecracker. They need grep and a filesystem… The sandbox isn't the constraint. It's the permission slip."</small></div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>מטריצת החלטה: מה לבחור מתי</h2></div>
+    <ul>
+      <li><b>כלי CLI על מחשב המשתמש:</b> פרימיטיבים של ה-OS — <code>sandbox-runtime</code></li>
+      <li><b>סוכן CLI בענן:</b> VM מלא — <code>Fly Sprites</code></li>
+      <li><b>סוכן ווב עם בידוד מקסימלי:</b> MicroVM — <code>E2B</code> או <code>Vercel Sandbox</code>; לסטאפ פשוט: gVisor על Kubernetes</li>
+      <li><b>עבודה על טקסט וקבצים בלבד:</b> סימולציה — <code>just-bash</code></li>
+      <li><b>עומסי batch ו-RL:</b> קונטיינרים — <code>Modal</code>; כבר על Cloudflare? <code>Cloudflare Sandbox</code></li>
+      <li><b>בדפדפן:</b> CSP + File System Access API — כמו הדמו <code>Co-do</code> של Paul Kinlan, שנשען על 30 שנות תשתית אבטחה של הדפדפן</li>
+    </ul>
+  </section>
+
+  <div class="takeaways">
+    <h3>מה לקחת מכאן</h3>
+    <ol>
+      <li>סנדבוקס הוא מה שמאפשר לתת לסוכן bash חופשי — לא מה שמגביל אותו.</li>
+      <li>בידוד רשת חשוב בדיוק כמו בידוד קבצים; כל אחד מהם לבדו נפרץ דרך השני.</li>
+      <li>Claude Code ו-Codex CLI התכנסו לאותו פתרון: פרימיטיבים של ה-OS, בלי Docker.</li>
+      <li>התחילו פשוט (just-bash או sandbox-runtime) — תמיד אפשר להסלים ל-MicroVM אחר כך.</li>
+      <li>שיווקית: אל תתארו את הקופסה, תארו מה הסוכן יכול לעשות בזכותה.</li>
+    </ol>
+  </div>
+
+  <div class="pagenav">
+    <a href="16-sandboxing-ai-agents-2026.html"><span class="label">→ הקודם</span>סנדבוקסים של Anthropic ו-Vercel</a>
+    <a href="18-psst-secrets-for-agents.html"><span class="label">הבא ←</span>psst: סודות לסוכנים</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="display">מיכאל ליבשיץ · סוכני AI</div>
+      <small>סוכם ותורגם לעברית · יולי 2026</small>
+    </div>
+    <div><a href="https://michaellivs.com/blog/sandbox-comparison-2026/">למאמר המקורי באנגלית ←</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

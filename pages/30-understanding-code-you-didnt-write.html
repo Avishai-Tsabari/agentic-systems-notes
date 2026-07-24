@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>אני מבין את הקוד שלי. אני פשוט לא יודע אותו. · מיכאל ליבשיץ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article-style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <span><a href="../index.html">→ חזרה לאינדקס</a> <span class="dot">●</span> michaellivs.com</span>
+      <span>21 בינואר 2026</span>
+    </div>
+    <div class="hero">
+      <span class="hero-kicker">דעות<span class="sep">●</span>מאמר 30 מתוך 31</span>
+      <h1>אני מבין את הקוד שלי. אני פשוט לא <em>יודע</em> אותו.</h1>
+      <div class="hero-en">I Understand My Code. I Just Don't Know It.</div>
+      <p class="hero-sub">קוד שנכתב על ידי סוכנים ניתק את ההבנה מהבעלות: אפשר להסביר כל פיצ'ר, אבל אי אפשר לזכור שם של פונקציה בלי לחפש. וידוי אישי על התאדות הבעלות על קוד — והכלי שליבשיץ בנה כדי להילחם בה: החצנת המודל המנטלי החוצה מהראש.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>הפער בין הבנה לידיעה</h2></div>
+    <p>ליבשיץ מבחין בין שני מצבים שנהגנו לחשוב שהם אחד: <b>הבנה</b> (comprehension) ו<b>הפנמה</b> (internalization). הוא מסוגל להסביר את הקודבייסים שלו — את הארכיטקטורה, את הזרימות, את ההיגיון — אבל לא מסוגל להיזכר בשם של פונקציה בלי לחפש אותה. פעם זה לא היה קורה, כי <b>"כשאתה כותב קוד בעצמך, ההבנה מגיעה בחינם"</b>: המודל המנטלי נבנה טבעי דרך ההתלבטויות, הדיבוג וההחלטות. כשסוכן כותב, ההבנה נשארת — הידיעה לא נוצרת מלכתחילה.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>בעיית הטקסטורה: מפה מול הליכה ברגל</h2></div>
+    <p>קוד של סוכנים נראה שלם, אבל חסר לו מה שליבשיץ מכנה <b>"טקסטורה"</b> — הידע המצטבר על הקשיים שהיו בדרך. האנלוגיה שלו: להכיר עיר ממפות לעומת ללכת בה ברגל. עם מפה אפשר לתת הוראות הגעה מצוינות — אבל לא יודעים <b>"באילו רחובות יש בורות"</b>. המפתח שאישר PR של סוכן מכיר את העיר מהמפה בלבד; הוא יגלה את הבורות רק כשהמערכת תיפול לתוכם בפרודקשן.</p>
+  </section>
+
+  <div class="pull">"הבעלות לא עוברת לסוכן. סוכנים לא בעלים של שום דבר. היא פשוט... מתאדה."<small>"Ownership doesn't transfer to the agent. Agents don't own anything. It just… evaporates."</small></div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>צוואר הבקבוק עבר מכתיבה לקריאה</h2></div>
+    <p>במשך חמישים שנה כתיבת קוד הייתה צוואר הבקבוק של התעשייה, וכל הכלים והמתודולוגיות נבנו סביב זה. עכשיו הייצור זול — <b>"Claude כותב פיצ'רים בדקות"</b> — והאילוץ עבר לצד הצריכה: לקרוא, לסקור, להבין. במקביל, הבעלות נשחקת: בעלות דורשת אחריות, ואחריות נובעת מכך שקיבלת החלטות ואתה זוכר את הטרייד-אופים. עם קוד של סוכן, המפתח <b>מאשר אבל לא בוחר</b> — ולכן אין לְמה שהבעלות תיאחז בו.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>הפתרון המוצע: להחצין את המודל המנטלי</h2></div>
+    <p>במקום לקוות שהידיעה תחזור מעצמה, ליבשיץ בנה כלי בשם <code>mental</code> (‏mentalmodel.sh, בגיטהאב תחת Michaelliv/mental) שמטרתו ללכוד את המודל המנטלי מחוץ לראש, בארבע קטגוריות:</p>
+    <div class="fact-box">
+      <h4>ארבעת הרכיבים של mental</h4>
+      <ul>
+        <li><b>Domains</b> — שמות העצם: מה קיים במערכת</li>
+        <li><b>Capabilities</b> — הפעלים: מה המערכת יודעת לעשות</li>
+        <li><b>Aspects</b> — עניינים חוצי-מערכת: governance, אבטחה, רוחב</li>
+        <li><b>Decisions</b> — הרציונל: ההחלטות הקריטיות והטרייד-אופים שמאחוריהן</li>
+      </ul>
+    </div>
+    <p>מכל הארבעה, <b>ההחלטות הן החשובות ביותר</b>: "כשהסוכן בוחר Stripe על פני Adyen, הבחירה הזו מתאדה אלא אם לוכדים אותה." שנה אחרי, כשמישהו ישאל למה המערכת בנויה כך — התשובה תהיה קיימת במקום להיעלם עם ה-session שנמחק.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>ספק כן: אולי המאבק הוא הנקודה</h2></div>
+    <p>המאמר נסגר בהודאה יוצאת דופן באי-ודאות: ליבשיץ לא בטוח שמודל מוחצן יכול באמת להחליף הבנה מופנמת. אולי <b>"המאבק הוא הנקודה"</b> — אולי הידיעה נוצרת רק דרך הכתיבה עצמה, ואי אפשר לקצר את הדרך. אבל בהינתן שמהירות ייצור הקוד רק מאיצה, מישהו חייב לנסות פתרונות — כי החלופה היא צוותים שלמים שמבינים את הקוד שלהם אבל אף אחד בהם לא יודע אותו.</p>
+  </section>
+
+  <div class="takeaways">
+    <h3>מה לקחת מכאן</h3>
+    <ol>
+      <li>הבנה וידיעה נפרדו: אפשר להסביר קוד של סוכן בלי להכיר אותו באמת — וזה מצב חדש ומסוכן.</li>
+      <li>קוד שכתבתם בעצמכם מגיע עם "טקסטורה" — זיכרון הקשיים וההחלטות; קוד של סוכן מגיע בלעדיה.</li>
+      <li>צוואר הבקבוק עבר מכתיבת קוד לצריכתו: קריאה, סקירה והבנה הם המשאב היקר.</li>
+      <li>בעלות דורשת בחירה; כשמאשרים בלי לבחור, הבעלות לא עוברת לסוכן — היא מתאדה.</li>
+      <li>לכדו החלטות באופן פעיל (למה Stripe ולא Adyen) — הרציונל הוא הנכס שנעלם ראשון.</li>
+    </ol>
+  </div>
+
+  <div class="pagenav">
+    <a href="29-your-eval-sucks.html"><span class="label">→ הקודם</span>ה-Eval שלך גרוע</a>
+    <a href="31-open-responses-missing-spec.html"><span class="label">הבא ←</span>Open Responses</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="display">מיכאל ליבשיץ · סוכני AI</div>
+      <small>סוכם ותורגם לעברית · יולי 2026</small>
+    </div>
+    <div><a href="https://michaellivs.com/blog/understanding-code-you-didnt-write/">למאמר המקורי באנגלית ←</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

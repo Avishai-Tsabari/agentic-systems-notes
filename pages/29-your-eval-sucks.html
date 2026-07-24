@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ה-Eval שלך גרוע ואף אחד לא בא להציל אותך · מיכאל ליבשיץ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article-style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <span><a href="../index.html">→ חזרה לאינדקס</a> <span class="dot">●</span> michaellivs.com</span>
+      <span>10 בפברואר 2026</span>
+    </div>
+    <div class="hero">
+      <span class="hero-kicker">דעות<span class="sep">●</span>מאמר 29 מתוך 31</span>
+      <h1>ה-<em>Eval</em> שלך גרוע ואף אחד לא בא להציל אותך</h1>
+      <div class="hero-en">Your Eval Sucks and Nobody Is Coming to Save You</div>
+      <p class="hero-sub">אחרי שלוש שנים של בניית רתמות לסוכנים, ליבשיץ יוצא נגד פולחן ה-evals: אופטימיזציה מול דאטהסט מבחן לא משפרת את הסוכן — היא משננת את המבחן. מה שעובד באמת: לבדוק תשתית, לעצב כלים טוב, ולעשות dogfooding בלי רחמים.</p>
+      <div class="hero-stats">
+        <div class="stat"><b>50 מול 5,000</b><span>תרחישי מבחן מול שימושים אמיתיים</span></div>
+        <div class="stat"><b>3</b><span>שנות בניית רתמות לסוכנים</span></div>
+        <div class="stat"><b>כמעט כל יום</b><span>קצב העדכונים של Claude Code — בלי סוללת evals</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>Overfitting עם שם יפה</h2></div>
+    <p>הטיעון הראשון הוא העברה ישירה ממכונת הלמידה הקלאסית: ברגע שמבצעים אופטימיזציה של פרומפטים מול דאטהסט eval, הפרומפטים מתאימים את עצמם <b>להתפלגות של הדאטהסט — לא לבעיה</b>. בעולם ה-ML קוראים לזה overfitting ומתייחסים אליו כאל כשל; בעולם הסוכנים קוראים לזה "prompt engineering" וחוגגים. השורה החדה של ליבשיץ: <b>"לא שיפרת את הסוכן שלך. שיננת את ה-eval שלך."</b> התוצאה מסוכנת כפליים כי היא מייצרת ביטחון כוזב במערכת שתיכשל על קלט אמיתי.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>סוכן חי ברצפים — ה-eval בודק תור אחד</h2></div>
+    <p>הפער השני עמוק יותר: <b>"סוכן לא חי בהודעות בודדות. סוכן חי ברצפים ארוכים"</b> — עשרות תורים, קריאות tools, דחיסת context, החלטות שמצטברות זו על גבי זו. רוב ה-evals בודקים את הפלט של ההודעה הראשונה ומכריזים על הצלחה: "ה-eval שלך בודק את תור 1 וסוגר את היום." הבעיה: מדדים ריגורוזיים להערכה רב-תורית כמעט בלתי-אפשריים לתכנון, ולכן התעשייה מודדת את מה שקל למדוד במקום את מה שחשוב.</p>
+    <p>לזה מצטרפת <b>בעיית הרוחב</b>: 50 תרחישי מבחן מקוריים לא מסוגלים לכסות 5,000 שימושים אמיתיים. המשתמשים תמיד ימצאו את הכשלים שה-eval פספס.</p>
+  </section>
+
+  <div class="pull">"ברגע שאתה עושה אופטימיזציה מול דאטהסט eval, אתה מתאים את הפרומפטים שלך להתפלגות הזו. לא לבעיה. לדאטהסט."<small>"The moment you optimize against an eval dataset, you're fitting your prompts to that distribution. Not to the problem. To the dataset."</small></div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>הלקח המר של סאטון</h2></div>
+    <p>ליבשיץ מגייס את ה-Bitter Lesson של Rich Sutton: שיטות כלליות שממנפות חישוב מנצחות לאורך זמן פתרונות מעוצבים ביד. פרומפטים שעברו אופטימיזציה מול eval הם בדיוק פתרון מעוצב ביד — ולכן הם שבירים. כשמגיע מודל חדש עם יכולות טובות יותר, כל ההשקעה בכיוונון העדין מתאדה, ולפעמים אף מפריעה למודל החדש לעבוד.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>מה כן עובד</h2></div>
+    <p>החלופה שמציע המאמר אינה "evals טובים יותר" אלא שינוי מוקד:</p>
+    <ul>
+      <li><b>בדקו תשתית, לא פלטים:</b> הרכיבים הדטרמיניסטיים — ניהול context, ניתוב tools, מעברי state, אסטרטגיית compaction — ניתנים לבדיקה אמיתית.</li>
+      <li><b>עקבו אחרי עקרונות context engineering:</b> ‏reduce, offload, isolate. "עיצוב טוב של tools שווה יותר מדאטה טוב לבדיקות."</li>
+      <li><b>Dogfooding בלי רחמים:</b> שימוש אמיתי מגלה יותר כשלים מכל דאטהסט מקורי. שחררו ותקנו את מה שנשבר בפרודקשן.</li>
+      <li><b>evals כרגרסיה בלבד:</b> בדיקת שפיות — "שברנו משהו מובן מאליו?" — לא אות איכות.</li>
+    </ul>
+    <div class="fact-box">
+      <h4>ההוכחה מהשטח</h4>
+      <ul>
+        <li>צוות <code>Claude Code</code> משחרר עדכונים כמעט כל יום — על בסיס dogfooding, לא סוללות evals</li>
+        <li>המאמר נשען על שלוש שנות ניסיון בבניית רתמות לסוכנים</li>
+        <li>היחס המייצג: 50 תרחישי מבחן מול 5,000 שימושים אמיתיים בשטח</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>ריגורוזיות אמיתית</h2></div>
+    <p>הכותרת מתריסה, אבל המסר בסופו אינו ניהיליזם אלא הגדרה מחודשת של ריגורוזיות: לא דאשבורד עם אחוזים ירוקים, אלא <b>"להשתמש בדבר שבנית ולתקן את מה שנשבר."</b> אף מדד לא יציל מוצר שהצוות שלו לא משתמש בו בעצמו — ואף אחד לא בא להציל אתכם מהעבודה הזו.</p>
+  </section>
+
+  <div class="takeaways">
+    <h3>מה לקחת מכאן</h3>
+    <ol>
+      <li>אופטימיזציה מול דאטהסט eval היא overfitting — משננים את המבחן במקום לפתור את הבעיה.</li>
+      <li>סוכן חי ברצפים רב-תוריים; eval שבודק תור אחד לא מודד התנהגות סוכן.</li>
+      <li>בדקו את החלקים הדטרמיניסטיים: ניהול context, ניתוב tools, מעברי state ו-compaction.</li>
+      <li>dogfooding מגלה יותר כשלים מכל 50 תרחישים מקוריים — המשתמשים חיים ב-5,000 המקרים האחרים.</li>
+      <li>השאירו evals לתפקיד אחד: בדיקות רגרסיה. אות האיכות האמיתי הוא שימוש יומיומי.</li>
+    </ol>
+  </div>
+
+  <div class="pagenav">
+    <a href="28-software-engineering-anarchist.html"><span class="label">→ הקודם</span>האנרכיסט של הנדסת התוכנה</a>
+    <a href="30-understanding-code-you-didnt-write.html"><span class="label">הבא ←</span>אני מבין את הקוד שלי</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="display">מיכאל ליבשיץ · סוכני AI</div>
+      <small>סוכם ותורגם לעברית · יולי 2026</small>
+    </div>
+    <div><a href="https://michaellivs.com/blog/your-eval-sucks/">למאמר המקורי באנגלית ←</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

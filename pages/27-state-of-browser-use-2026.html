@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מצב השימוש בדפדפן, מאי 2026 · מיכאל ליבשיץ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article-style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <span><a href="../index.html">→ חזרה לאינדקס</a> <span class="dot">●</span> michaellivs.com</span>
+      <span>4 במאי 2026</span>
+    </div>
+    <div class="hero">
+      <span class="hero-kicker">מיפוי האקוסיסטם<span class="sep">●</span>מאמר 27 מתוך 31</span>
+      <h1>מצב השימוש <em>בדפדפן</em>, מאי 2026</h1>
+      <div class="hero-en">State of Browser Use, May 2026</div>
+      <p class="hero-sub">חיפוש רשת פתור. שליפת תוכן פתורה. שימוש בדפדפן — לא. סקירה מקיפה של סוכני דפדפן, שכבות תשתית הענן, הבנצ'מרקים המנופחים והתקרה האמיתית של התחום: prompt injection. הפער בין 97% בבנצ'מרק ל-33% במשימות אמיתיות מספר את כל הסיפור.</p>
+      <div class="hero-stats">
+        <div class="stat"><b>87–99%</b><span>ציוני vendor בבנצ'מרקים רוויים</span></div>
+        <div class="stat"><b>33.3%</b><span>המודל הטוב ביותר ב-ClawBench (משימות אמיתיות)</span></div>
+        <div class="stat"><b>84%</b><span>שיעור הצלחת התקפות על מערכות סוכניות (Vectra)</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>למה דפדפן זו בעיה אחרת לגמרי</h2></div>
+    <p>ליבשיץ פותח בהיררכיה של אוטומציית רשת: <b>חיפוש — פתור</b> וממוסחר; <b>web fetch — פתור</b> (<code>Jina Reader</code>, <code>markit</code>, <code>Firecrawl</code>); <b>שימוש בדפדפן — לא פתור</b>. הסיבה: בניגוד לפעולות חסרות-state, סוכן דפדפן צריך דפדפן אמיתי עם sessions, cookies ו-local storage כדי לגשת לחשבונות <b>שלכם</b>. "כל הסיבה שאתם רוצים סוכן שמפעיל דפדפן היא שיעשה את הסידורים שלכם בחשבונות שלכם" — ולכן הרצה מרוחקת בענן, בלי גישה ל-state של המשתמש, מוגבלת בערכה.</p>
+  </section>
+
+  <div class="pull">"סוכן דפדפן שלא יכול לגשת ל-state שלך הוא דמו, לא כלי."<small>"A browser agent that can't access your state is a demo, not a tool."</small></div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>שתי צורות (וחצי) של פתרונות</h2></div>
+    <p>השוק מתחלק לשתי צורות יסוד. <b>צורה 1 — סוכני דפדפן</b>: מוצר שמחזיק בעצמו את לולאת השליטה. כאן נמצאים <code>Browser Use</code> (Python, MIT, עבר מ-Playwright ל-CDP ישיר), <code>Skyvern</code> (vision-first, 64.4% על WebBench של 5,750 משימות), <code>Magnitude</code> (TypeScript, ‏93.9% על WebVoyager), ווריאנטים של ספקי מודלים: <code>Operator</code> של OpenAI, ‏<code>Project Mariner</code> ו-<code>Gemini 2.5 Computer Use</code> של גוגל — מלוטשים יותר, ניתנים לפריצה פחות.</p>
+    <p><b>צורה 2 — tooling לסוכנים קיימים</b>: הסוכן החיצוני חושב, הכלי מפעיל את הדפדפן — <code>Playwright</code>, <code>Stagehand</code> של Browserbase עם <code>act()</code> ו-<code>extract()</code>, ‏<code>Playwright MCP</code> ו-<code>Chrome DevTools MCP</code> (הפריים של Steve Kinney: "driving לעומת debugging"). וביניהן <b>צורה 2.5 — Code Mode</b>, הגישה של ליבשיץ עצמו: סורקים את הדף לקטלוג אלמנטים מסוגי, מזינים למודל, והמודל כותב בלוקים קצרים של JavaScript. זה הרעיון מאחורי <code>browsemode</code>, הפרויקט שלו.</p>
+    <div class="fact-box">
+      <h4>שכבת תשתית הענן</h4>
+      <ul>
+        <li><b>Browserbase:</b> ‏$20–99+ לחודש, גיוס $40M לפי שווי $300M, ‏36M+ sessions חודשיים</li>
+        <li><b>Steel.dev:</b> ‏Apache 2.0, התנעת session מתחת לשנייה, free tier נדיב</li>
+        <li><b>Anchor Browser:</b> המוניטין הטוב ביותר בטיפול ב-login לפי Reddit; ‏$0.05 לשעת דפדפן</li>
+        <li><b>Hyperbrowser:</b> ‏stealth בקנה מידה — CAPTCHA מובנה, רנדומיזציית fingerprint, רוטציית IP</li>
+        <li><b>Obscura (הג'וקר):</b> דפדפן headless ב-Rust — ‏30MB זיכרון מול 200+MB בכרום, טעינת דף ב-85ms מול ~500ms, התנעה מיידית</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>הבנצ'מרקים משקרים — בשיטתיות</h2></div>
+    <p>בטבלת WebVoyager עשרת הראשונים מצטופפים בין 87% ל-98.9% — הבנצ'מרק רווי, ו"ברגע שבנצ'מרק נגמר לו החמצן הוא מפסיק להבחין". המציאות אחרת לגמרי: ב-<b>ClawBench</b> (153 משימות כתיבה חיות) המודל הטוב ביותר משיג <b>33.3%</b> בלבד, וב-WebBench הרחב Skyvern מובילה עם 64.4%. הדפוס עקבי: בנצ'מרקים של ספקים על סטים קטנים ומכוונים — 87–99%; בנצ'מרקים אמיתיים — 30–65%. אנקדוטה מאלפת: Browser Use השיגו 97% על Online-Mind2Web בכך שנתנו ל-Claude Code ‏CLI לפלטפורמת ה-eval שלהם ונתנו לו לרוץ 20 מחזורים על מרחב הפרומפטים.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>התקרה האמיתית: prompt injection</h2></div>
+    <p>הנתונים מ-2025–2026 קודרים: גוגל מדווחת על עלייה יחסית של 32% בתוכן זדוני של indirect prompt injection; ‏Unit 42 תיעדה את התקיפות הרחבות הראשונות בשטח; ‏Vectra מדדה <b>84% הצלחת התקפות</b> נגד מערכות סוכניות, עם CVE-ים בציון מעל 9.0. OpenAI השיקה Lockdown Mode, ‏Anthropic מפרסמת הגנות אך מגלה התקפות מהר משהיא מטליאה, ו-OWASP מיקמה prompt injection במקום הראשון ברשימת איומי ה-AI ל-2026. כל framework פגיע לטקסט עוין שמרונדר בדף. ההמלצות: sandbox ל-runtime, צמצום משטח הפעולה, בלי הרשאות אמביינטיות, ויחס לכל טקסט מרונדר כאל קלט עוין. כפי שסיכם מאמר arXiv: <b>"גבולות בטיחות פרוגרמטיים מנצחים גבולות שנשפטים על ידי LLM."</b></p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>הבחירה האישית: קוד, לא MCP</h2></div>
+    <p>ליבשיץ עצמו עובד עם <code>pi</code> ודוחה MCP servers לתרחיש הזה: "MCP הוא האבסטרקציה הלא נכונה — שכבת אינטגרציה לעורכים ולקליינטים של צ'אט, לא מודל תכנות לסוכנים שצריכים שליטה עדינה." ההעדפה: גישת CDP ישירה עם יכולת אינספקציה מלאה. ההמלצה הסוגרת: לבחור את הצורה שמתאימה לבעיה, לא את זו עם המספר הגבוה בטבלה — "ואז לעשות dogfooding עד שזה מפסיק להביך אתכם."</p>
+  </section>
+
+  <div class="takeaways">
+    <h3>מה לקחת מכאן</h3>
+    <ol>
+      <li>ערך אמיתי בסוכני דפדפן נמצא בגישה מקומית לחשבונות שלכם — הרצה מרוחקת בענן היא לרוב דמו.</li>
+      <li>בחרו צורה לפי הבעיה: סוכן דפדפן עצמאי, tooling לסוכן קיים, או code mode שכותב JavaScript.</li>
+      <li>התעלמו מציוני 87–99% בבנצ'מרקים רוויים; במשימות אמיתיות סוכנים משלימים 30–65% בלבד.</li>
+      <li>prompt injection היא התקרה הלא-פתורה של התחום — הגנו עם sandbox, משטח פעולה מצומצם וגבולות פרוגרמטיים.</li>
+      <li>בחירת ה-runtime וגבולות הבטיחות חשובה יותר מבחירת ה-framework.</li>
+    </ol>
+  </div>
+
+  <div class="pagenav">
+    <a href="26-web-search-for-agents-2026.html"><span class="label">→ הקודם</span>חיפוש רשת לסוכנים</a>
+    <a href="28-software-engineering-anarchist.html"><span class="label">הבא ←</span>האנרכיסט של הנדסת התוכנה</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="display">מיכאל ליבשיץ · סוכני AI</div>
+      <small>סוכם ותורגם לעברית · יולי 2026</small>
+    </div>
+    <div><a href="https://michaellivs.com/blog/state-of-browser-use-2026/">למאמר המקורי באנגלית ←</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

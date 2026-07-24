@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open Responses פותר את הבעיה הלא נכונה · מיכאל ליבשיץ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article-style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <span><a href="../index.html">→ חזרה לאינדקס</a> <span class="dot">●</span> michaellivs.com</span>
+      <span>18 בינואר 2026</span>
+    </div>
+    <div class="hero">
+      <span class="hero-kicker">דעות<span class="sep">●</span>מאמר 31 מתוך 31</span>
+      <h1><em>Open Responses</em> פותר את הבעיה הלא נכונה</h1>
+      <div class="hero-en">Open Responses Solves the Wrong Problem</div>
+      <p class="hero-sub">הספק החדש לנרמול API-ים של LLM מהונדס היטב — אבל פותר בעיה ש-LiteLLM, ‏OpenRouter ו-Vercel AI SDK פתרו לפני שנים. הבעיה הקשה באמת, זו שאף ספק לא מתקנן: מה עושים כשה-stream מת באמצע תשובה, על גבי שלושה backends עם סמנטיקות כשל שונות.</p>
+      <div class="hero-stats">
+        <div class="stat"><b>30+</b><span>מקרי שגיאה במסווג שליבשיץ בנה — ונטש</span></div>
+        <div class="stat"><b>טוקן 847 מתוך 2,000</b><span>הרגע שבו ה-stream מת ואין ספק שעוזר</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>ספק מרשים — לבעיה פתורה</h2></div>
+    <p><code>Open Responses</code> מבטיח אינטגרציה חוצת-ספקים: "סכמה אחת ל-OpenAI, ‏Anthropic, ‏Gemini ומודלים מקומיים", עם items פולימורפיים, statefulness, ‏streaming, אירועים סמנטיים והרחבות ספק ב-namespaces — הכול בקפדנות בסגנון RFC. הבעיה: נרמול תשובות הוא כבר תשתית ממוסחרת. <code>LiteLLM</code>, <code>OpenRouter</code> ו-<code>Vercel AI SDK</code> "פתרו את זה לפני שנים". הספק אמנם מכיר בטיפול בשגיאות עם אירועי <code>response.failed</code>, אבל <b>"מחליק מעל החלק הקשה: מה קורה כשה-stream שלך מת באמצע תשובה?"</b></p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>שלוש קטגוריות של כשלים</h2></div>
+    <p>מתוך ניסיון בבניית תשתית סוכנים, ליבשיץ ממיין את השגיאות לשלוש משפחות:</p>
+    <ul>
+      <li><b>רתמה ← ספק LLM:</b> עומס, אימות, rate limits — פתור מזמן על ידי שכבות האבסטרקציה.</li>
+      <li><b>שגיאות בהרצת הסוכן:</b> באגים, כשלי tools, חריגת טוקנים — בעיות מימוש עצמאיות שכל צוות פותר אצלו.</li>
+      <li><b>כשלי stream בין ה-frontend לרתמה:</b> "כאן נמצא הכאב."</li>
+    </ul>
+    <p>והתובנה הקריטית: גם עם אבסטרקציה כמו OpenRouter, לכל backend — ‏AWS Bedrock, ‏Azure, ‏Anthropic ישירות — יש <b>סמנטיקת שגיאות שונה לאותו מודל בדיוק</b>.</p>
+  </section>
+
+  <div class="pull">"האסטרטגיה האמינה היחידה היא 'לנסות שוב הכול'. סמנטיקת השגיאות של הספקים לא מתועדת, לא עקבית, ומשתנה בלי התראה."<small>"The only reliable strategy is 'retry everything.' Provider error semantics are undocumented, inconsistent, and change without notice."</small></div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>סיפור מלחמה: המסווג של 30+ המקרים</h2></div>
+    <p>ליבשיץ בנה בעצמו מסווג שגיאות מתוחכם עם יותר משלושים מקרים: קודי שגיאה של OpenRouter, כשלים ברמת החיבור, שגיאות Node.js ספציפיות (<code>ECONNRESET</code>, <code>UND_ERR_HEADERS_TIMEOUT</code>), ‏finish reasons בעייתיים — ואפילו הקוריוז הזה: שגיאות 401 מ-OpenRouter מסומנות ל-retry, כי ל-OpenRouter יש באגים חולפים של 401 שאינם באמת בעיית אימות. בסוף הוא נטש את כל התחכום לטובת <b>"מסווג אופטימי"</b>: הדבר היחיד שלא מנסים שוב הוא ביטול מפורש של המשתמש (abort signal); כל השאר — retryable.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>מה ספק אמיתי היה מתקנן</h2></div>
+    <p>זה בדיוק המקום שבו ספק תקינה יכול היה להועיל — ו-Open Responses שותק:</p>
+    <div class="fact-box">
+      <h4>החסר בספק</h4>
+      <ul>
+        <li><b>Checkpointing בצד השרת:</b> הספק עוקב אחרי התקדמות והקליינט יכול לחדש מנקודת העצירה</li>
+        <li><b>סמנטיקה של תשובה חלקית:</b> הגדרה מהו פלט "חלקי אך שמיש"</li>
+        <li><b>אירועי התאוששות:</b> אירועים ייעודיים ל"stream נקטע", "ניתן לחידוש", "לא ניתן לשחזור"</li>
+        <li><b>פרוטוקול אישור קליינט:</b> אישור קבלה כדי שהשרת ידע מה באמת נמסר</li>
+        <li>השדה <code>previous_response_id</code> שבספק מניח תשובה שכבר הושלמה — "חסר תועלת כשהתשובה שלך מעולם לא הסתיימה"</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>הבעיה האמיתית של אינטרופרביליות</h2></div>
+    <p>אתגר האינטרופרביליות האמיתי הוא לא "איך מפרסרים tool call של Claude לעומת GPT" — זה החלק הקל. הוא אופרטיבי: <b>"מה עושים כשה-stream מת בטוקן 847 מתוך תשובה של 2,000 טוקנים, על גבי שלושה backends שונים, כל אחד עם מצבי כשל שונים."</b> עד שספק כלשהו יתייחס לזה, המסקנה עגומה ומדויקת: "כולנו כותבים לעצמנו מסווגי retry אופטימיים." ליבשיץ לא הסתפק בתלונה — הוא פתח issue ‏(#14) ברפוזיטורי של Open Responses כדי לדחוף את הדיון.</p>
+  </section>
+
+  <div class="takeaways">
+    <h3>מה לקחת מכאן</h3>
+    <ol>
+      <li>נרמול פורמט תשובות בין ספקים היא בעיה פתורה — LiteLLM, ‏OpenRouter ו-Vercel AI SDK עשו את זה מזמן.</li>
+      <li>הבעיה הקשה היא כשל stream באמצע תשובה, ולכל backend סמנטיקת שגיאות שונה גם עבור אותו מודל.</li>
+      <li>אל תשקיעו במסווג שגיאות מתוחכם: "retry הכול" חוץ מביטול מפורש של המשתמש היא האסטרטגיה האמינה היחידה.</li>
+      <li>ספק ראוי היה מתקנן checkpointing, סמנטיקת תשובות חלקיות, אירועי התאוששות ואישורי קבלה.</li>
+      <li>שפטו ספקי תקינה לפי הבעיה שהם פותרים, לא לפי איכות ההנדסה של מה שכתוב בהם.</li>
+    </ol>
+  </div>
+
+  <div class="pagenav">
+    <a href="30-understanding-code-you-didnt-write.html"><span class="label">→ הקודם</span>אני מבין את הקוד שלי</a>
+    <a href="../index.html"><span class="label">לאינדקס ←</span>חזרה לאינדקס המאמרים</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="display">מיכאל ליבשיץ · סוכני AI</div>
+      <small>סוכם ותורגם לעברית · יולי 2026</small>
+    </div>
+    <div><a href="https://michaellivs.com/blog/open-responses-missing-spec/">למאמר המקורי באנגלית ←</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

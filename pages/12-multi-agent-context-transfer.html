@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הבעיה הקשה ברב-סוכני היא העברת הקשר · מיכאל ליבשיץ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article-style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <span><a href="../index.html">→ חזרה לאינדקס</a> <span class="dot">●</span> michaellivs.com</span>
+      <span>10 בפברואר 2026</span>
+    </div>
+    <div class="hero">
+      <span class="hero-kicker">ריבוי סוכנים ותיאום<span class="sep">●</span>מאמר 12 מתוך 31</span>
+      <h1>הבעיה הקשה ברב-סוכני היא <em>העברת הקשר</em></h1>
+      <div class="hero-en">The hard problem in multi-agent is context transfer</div>
+      <p class="hero-sub">כולם סופרים סוכנים; המאמר טוען שזה המדד הלא-נכון. מה שקובע אם pipeline רב-סוכני עובד הוא לא כמה סוכנים יש ולא כמה הם חכמים — אלא כמה הקשר שורד את המעבר ביניהם. רוב כשלי הרב-סוכני אינם כשלי אינטליגנציה, אלא כשלי העברת הקשר.</p>
+      <div class="hero-stats">
+        <div class="stat"><b>15</b><span>שלבים ב-pipeline שהוצג כהשראה</span></div>
+        <div class="stat"><b>2,800</b><span>שורות קוד ביום דרך Claude Code</span></div>
+        <div class="stat"><b>16</b><span>סוכנים מקבילים במקרה הקומפיילר של Anthropic</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>למה לולאות של סוכן יחיד עובדות</h2></div>
+    <p>נקודת המוצא היא מפתח שהדגים pipeline של 15 שלבים שמשחרר 2,800 שורות קוד ביום דרך <code>Claude Code</code>. אבל התובנה האמיתית אינה כמות הסוכנים. כשסוכן אחד חוזר ומשפר את העבודה של עצמו, ההקשר נשאר: הוא זוכר את הניסיונות הקודמים והכשלים, את החלופות שנדחו ולמה, ואת האילוצים שעיצבו את המימוש. "Loops work because context stays" — זהו test-time compute בפועל: חשיבה מתמשכת על בעיה אחת עם הקשר שמור מניבה תוצאות טובות יותר בכל איטרציה.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>ה-handoff האבוד: דחיסה עם אובדן</h2></div>
+    <p>תקשורת בין סוכנים יוצרת אובדן מידע — גרסה מודרנית של ה-Mythical Man-Month. <b>"כל גבול בין סוכנים הוא דחיסה עם אובדן של הקשר."</b> סוכן B שסוקר את העבודה של סוכן A לא יודע אילו גישות נשקלו ונדחו, אילו אילוצים השפיעו על ההחלטות, ומה היה הרציונל.</p>
+    <div class="fact-box">
+      <h4>דוגמה קונקרטית: לולאת הסקירה השבורה</h4>
+      <ul>
+        <li>סוכן-סוקר מסמן פונקציה כ"מורכבת מדי"</li>
+        <li>הסוכן-המממש מפשט אותה — ושובר edge case: המורכבות הייתה שם מסיבות שהסוקר מעולם לא ידע</li>
+        <li>אחרי שלושה מחזורי איטרציה, המערכת חוזרת בדיוק למצב ההתחלתי</li>
+        <li>תוספת סוכנים בלי פתרון העברת הקשר מכפילה בלבול, לא יכולת</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="pull">"רוב כשלי הרב-סוכני אינם כשלי אינטליגנציה. הם כשלי העברת הקשר."<small>"Most multi-agent failures aren't intelligence failures. They're context transfer failures."</small></div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>מקרה הקומפיילר: גבולות נקיים במקום הקשר משותף</h2></div>
+    <p>Anthropic הריצו 16 סוכנים מקבילים לבניית קומפיילר C — וההצלחה לא הייתה אוטומטית. סוכן ה-lexer ייצר טוקנים בפורמט הגיוני מנקודת מבטו; סוכן ה-parser ציפה למבנה אחר. אף אחד מהם לא טעה — הם פשוט לא חלקו את ההקשר של ההחלטות. הפתרון לא היה עוד סוכנים או פרומפטים טובים יותר, אלא <b>הגדרת גבולות כה נקיים עד שהסוכנים לא צריכים את ההקשר זה של זה כדי לעבוד</b>. ליבשיץ מדגיש: עבודת עיצוב הממשקים הזו לקחה יותר זמן מכתיבת הפרומפטים של הסוכנים עצמם.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>מסגרת ההחלטה: לולאה או פיצול?</h2></div>
+    <p>המאמר מסתיים במבחן מעשי לבחירה בין הארכיטקטורות:</p>
+    <ul>
+      <li><b>לולאה (סוכן יחיד, איטרציות):</b> כשהמשימה נהנית מליטוש — אותו הקשר, חשיבה עמוקה יותר, כל מעבר מצמצם את מרחב החיפוש, ו-test-time compute מצטבר.</li>
+      <li><b>פיצול (ריבוי סוכנים):</b> כשנדרשות יכולות שונות באמת (מבקר אבטחה מול כותב קוד, frontend מול backend), כשהגבול הוא ממשק נקי ולא הקשר משותף, וכשהתוצר מסביר את עצמו — חבילת בדיקות, סכמת API, ארטיפקט מקומפל.</li>
+    </ul>
+    <p>נקודת ההכרעה: האם השלב הבא צריך להבין <b>למה</b> התקבלו ההחלטות הקודמות, או רק <b>מה</b> יוצר? אם הבנה דורשת את הרציונל — השאירו הכול בסוכן אחד עם לולאות. אם התוצר עומד בפני עצמו — פצלו בחופשיות. ומעל הכול: "The agent harness matters more than the agent count" — harness טוב משמר הקשר בין handoffs; harness רע מאבד אותו.</p>
+  </section>
+
+  <div class="takeaways">
+    <h3>מה לקחת מכאן</h3>
+    <ol>
+      <li>לולאות עובדות כי ההקשר נשאר; כל גבול בין סוכנים הוא דחיסה עם אובדן.</li>
+      <li>לפני שמוסיפים סוכן, שאלו: האם השלב הבא צריך להבין "למה", או מספיק לו "מה"?</li>
+      <li>פצלו רק כשהתוצר מסביר את עצמו — בדיקות, סכמות, ארטיפקטים — לא כשנדרש רציונל.</li>
+      <li>השקיעו בעיצוב ממשקים נקיים: אצל Anthropic זה לקח יותר זמן מכתיבת הפרומפטים.</li>
+      <li>ה-harness חשוב יותר ממספר הסוכנים — רוב הכשלים הם כשלי העברת הקשר, לא כשלי אינטליגנציה.</li>
+    </ol>
+  </div>
+
+  <div class="pagenav">
+    <a href="11-reverse-engineering-claude-generative-ui.html"><span class="label">→ הקודם</span>ה-UI הגנרטיבי של Claude</a>
+    <a href="13-agent-teams-built-a-c-compiler.html"><span class="label">הבא ←</span>16 סוכנים בנו קומפיילר C</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="display">מיכאל ליבשיץ · סוכני AI</div>
+      <small>סוכם ותורגם לעברית · יולי 2026</small>
+    </div>
+    <div><a href="https://michaellivs.com/blog/multi-agent-context-transfer/">למאמר המקורי באנגלית ←</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

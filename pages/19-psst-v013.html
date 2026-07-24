@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>psst v0.1.3: עכשיו זה באמת ממסך את הסודות · מיכאל ליבשיץ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article-style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <span><a href="../index.html">→ חזרה לאינדקס</a> <span class="dot">●</span> michaellivs.com</span>
+      <span>26 בדצמבר 2025</span>
+    </div>
+    <div class="hero">
+      <span class="hero-kicker">ארגזי חול וסודות<span class="sep">●</span>מאמר 19 מתוך 31</span>
+      <h1>psst v0.1.3: עכשיו זה <em>באמת</em> ממסך את הסודות</h1>
+      <div class="hero-en">psst v0.1.3: Now It Actually Masks Your Secrets</div>
+      <p class="hero-sub">הגרסה הראשונה של psst פתרה חצי בעיה: הסוכן השתמש בסודות בלי לראות אותם — אבל אם הסוד חזר בפלט של הפקודה, הוא דלף היישר לקונטקסט. v0.1.3 סוגרת את החור עם מיסוך פלט כברירת מחדל, ומוסיפה הצפנת vault בסיסמה, ייבוא/ייצוא ותמיכה בסקריפטים.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>החור שנשאר בגרסה הראשונה</h2></div>
+    <p>psst המקורי הבטיח שהסוכן יוכל להשתמש בסודות בלי לראות אותם: הערך מוזרק ל-subprocess, והסוכן מקבל רק קוד יציאה. אבל היתה נקודה עיוורת: <b>הפלט</b>. אם קריאת API מחזירה תשובה שמכילה את הסוד עצמו — למשל <code>{"api_key": "sk_live_..."}</code> — הערך זולג דרך <code>stdout</code> ישירות לקונטקסט של הסוכן, ומרוקן את כל הרעיון מתוכן. הזרקה נסתרת בכניסה לא שווה כלום אם הדלת האחורית ביציאה פתוחה לרווחה.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>התיקון: מיסוך פלט כברירת מחדל</h2></div>
+    <p>ב-v0.1.3 המיסוך הוא התנהגות ברירת המחדל, לא אופציה. כל ערך של סוד שמופיע ב-<code>stdout</code> מוחלף אוטומטית ב-<code>[REDACTED]</code> לפני שהפלט מגיע לסוכן:</p>
+    <p><code>psst STRIPE_KEY -- curl https://api.stripe.com/v1/balance</code> — ואם התשובה מכילה את המפתח, הסוכן יראה <code>[REDACTED]</code> במקומו.</p>
+    <p>כך נסגר המעגל: הסוד לא נראה בכניסה (הזרקה לסביבת subprocess), ולא נראה ביציאה (מיסוך stdout). הסוכן ממשיך לתפעל את הפקודות במלואן — הוא פשוט אף פעם לא פוגש את הערך.</p>
+  </section>
+
+  <div class="pull">"המטרה נשארת זהה: הסוכנים מתזמרים, הסודות נשארים בלתי-נראים."<small>"The goal remains the same: agents orchestrate, secrets stay invisible."</small></div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>עוד בגרסה: נעילה, ייבוא ו-fallback</h2></div>
+    <p>מעבר למיסוך, v0.1.3 מוסיפה שכבות שהופכות את psst מגימיק לכלי עבודה יומיומי:</p>
+    <ul>
+      <li><b>הצפנת vault בסיסמה:</b> הפקודה <code>psst lock</code> מצפינה את ה-vault עם <code>PBKDF2 + AES-256-GCM</code> — שכבת הגנה מעבר ליכולות ה-Keychain של מערכת ההפעלה.</li>
+      <li><b>ייבוא וייצוא:</b> <code>psst import .env</code> שואב את כל הסודות מקובץ ‎.env קיים אל ה-vault, ו-<code>psst export</code> מחזיר אותם החוצה — מסלול הגירה חלק מהעולם הישן.</li>
+      <li><b>Fallback לסביבה:</b> אם סוד לא נמצא ב-vault, psst בודק את משתני הסביבה לפני שהוא נכשל — דגרדציה חיננית במקום שבירה.</li>
+      <li><b>תמיכה בסקריפטים:</b> דגל <code>--json</code> לפלט מובנה לאוטומציה, <code>--quiet</code> להשתקה, וקודי יציאה סמנטיים.</li>
+    </ul>
+    <div class="fact-box">
+      <h4>מה חדש ב-v0.1.3 — בשורה אחת לכל פיצ'ר</h4>
+      <ul>
+        <li>מיסוך אוטומטי של סודות ב-stdout: כל ערך שדולף מוחלף ב-<code>[REDACTED]</code></li>
+        <li><code>psst lock</code> — הצפנת ה-vault בסיסמה (PBKDF2 + AES-256-GCM)</li>
+        <li><code>psst import .env</code> / <code>psst export</code> — הגירה דו-כיוונית מקובצי ‎.env</li>
+        <li>Fallback למשתני סביבה כשסוד חסר ב-vault</li>
+        <li><code>--json</code>, <code>--quiet</code> וקודי יציאה סמנטיים לשימוש בסקריפטים</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>למה זה חשוב: אבטחה היא לולאה, לא שער</h2></div>
+    <p>השיעור הרחב של הגרסה הזו רלוונטי לכל מי שבונה כלים לסוכנים: לא מספיק לשלוט במה שנכנס לסוכן — צריך לשלוט גם במה שחוזר אליו. סוכן חי בלולאת פידבק, וכל ערוץ בלולאה (קלט, פלט, קבצים, לוגים) הוא משטח דליפה פוטנציאלי. v0.1.3 היא צעד אחד במסע הזה, ובהמשך הסדרה נראה שגם המיסוך הזה לא חסין לגמרי — הפרצה הבאה מחכה בהפניית פלט לקבצים.</p>
+  </section>
+
+  <div class="takeaways">
+    <h3>מה לקחת מכאן</h3>
+    <ol>
+      <li>הסתרת סוד בקלט לא מספיקה — אם הוא מופיע בפלט, הוא בקונטקסט. מיסוך stdout הוא חובה.</li>
+      <li>אבטחת סוכנים היא לולאה: יש לבקר כל ערוץ שמחזיר מידע לסוכן, לא רק את מה שנמסר לו.</li>
+      <li>מיסוך צריך להיות ברירת מחדל, לא דגל אופציונלי שמישהו ישכח להדליק.</li>
+      <li>מסלולי הגירה (psst import .env) הם מה שהופך כלי אבטחה נחמד לכלי שבאמת מאמצים.</li>
+      <li>fallback חינני וקודי יציאה סמנטיים הופכים כלי אבטחה לידידותי לאוטומציה.</li>
+    </ol>
+  </div>
+
+  <div class="pagenav">
+    <a href="18-psst-secrets-for-agents.html"><span class="label">→ הקודם</span>psst: סודות לסוכנים</a>
+    <a href="20-psst-v020.html"><span class="label">הבא ←</span>psst v0.2.0</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="display">מיכאל ליבשיץ · סוכני AI</div>
+      <small>סוכם ותורגם לעברית · יולי 2026</small>
+    </div>
+    <div><a href="https://michaellivs.com/blog/psst-v013/">למאמר המקורי באנגלית ←</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

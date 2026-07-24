@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>למה Anthropic ו-Vercel בחרו סנדבוקסים שונים · מיכאל ליבשיץ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article-style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <span><a href="../index.html">→ חזרה לאינדקס</a> <span class="dot">●</span> michaellivs.com</span>
+      <span>11 בינואר 2026</span>
+    </div>
+    <div class="hero">
+      <span class="hero-kicker">ארגזי חול וסודות<span class="sep">●</span>מאמר 16 מתוך 31</span>
+      <h1>למה Anthropic ו-Vercel בחרו <em>סנדבוקסים שונים</em></h1>
+      <div class="hero-en">Why Anthropic and Vercel chose different sandboxes</div>
+      <p class="hero-sub">ארבעה פתרונות סנדבוקס שונים מצוותים שחשבו לעומק על אותה בעיה — וכולם צודקים. ההבדל אינו כישרון הנדסי אלא אילוצים: CLI מקומי, ענן ב-Kubernetes, פלטפורמה מנוהלת או סימולציה בזיכרון. ומתחת לכל הגיוון — דפוס אחד זהה: בידוד רשת דרך proxy עם allowlist.</p>
+      <div class="hero-stats">
+        <div class="stat"><b>4</b><span>גישות סנדבוקס תקפות</span></div>
+        <div class="stat"><b>&lt;10ms</b><span>אתחול bubblewrap/seatbelt מול ~500ms ב-gVisor</span></div>
+        <div class="stat"><b>~125ms</b><span>אתחול microVM של Firecracker (~5MB תקורה)</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>ארבע תשובות, כולן נכונות</h2></div>
+    <p>נקודת המוצא של המאמר חדה: "ארבע תשובות שונות מצוותים שחשבו קשה על הבעיה. כל הארבע נכונות. ההבדל אינו כישרון הנדסי — אלא אילוצים." ספקטרום הפתרונות נפרש על ארבעה צירים: פרימיטיבים ברמת מערכת ההפעלה (<code>bubblewrap</code> בלינוקס, <code>seatbelt</code> ב-macOS — אתחול מתחת ל-10ms, בלי קונטיינרים בכלל); קרנל userspace (<code>gVisor</code> — תוכנית Go שמדמה קרנל לינוקס ומיירטת syscalls, ~500ms); microVMs (<code>Firecracker</code> — בידוד VM בחומרה, ~125ms אתחול ו-~5MB תקורה, אבל דורש KVM); וסביבות מדומות (<code>just-bash</code> — bash מסומלץ ב-TypeScript עם מערכת קבצים בזיכרון, מתחת ל-1ms, אבל בלי בינאריים אמיתיים).</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>מה כל ארגון בחר — ולמה</h2></div>
+    <p>המעניין הוא ששני הארגונים בחרו יותר מפתרון אחד — כל מוצר קיבל סנדבוקס לפי האילוצים שלו:</p>
+    <ul>
+      <li><b>Anthropic — Claude Code (CLI):</b> bubblewrap ו-seatbelt, בלי קונטיינרים. הרציונל: אי אפשר לדרוש ממשתמשי כלי CLI להתקין Docker. שוחרר בקוד פתוח כ-<code>sandbox-runtime</code>.</li>
+      <li><b>Anthropic — Claude Web:</b> gVisor, בסקייל של אלפי סנדבוקסים מקבילים. איזון בין בידוד לניהוליות תפעולית בענן — כפי שנחשף בהנדסה-לאחור (init מותאם, egress proxy עם JWT, hostname בשם <code>runsc</code>).</li>
+      <li><b>Vercel — מוצר Sandbox:</b> Firecracker microVM לכל הרצה. הם כבר הריצו Firecracker בתשתית ה-build, והבידוד עצמו הוא פיצ'ר שיווקי — כשהבידוד הוא המוצר, התקורה התפעולית מוצדקת.</li>
+      <li><b>Vercel — האלטרנטיבה הקלה:</b> just-bash לפעולות קבצים ופקודות פשוטות, בלי שום תקורת syscalls או אתחול קונטיינר.</li>
+    </ul>
+  </section>
+
+  <div class="pull">"בחרו את הגישה שמתאימה לאילוצים שלכם, אל תעשו over-engineering, ותשחררו."<small>"Pick the approach that fits your constraints, don't over-engineer, and ship."</small></div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>הדפוס האחיד: בידוד רשת דרך proxy</h2></div>
+    <p>מתחת לכל השוני, כל מימוש רציני מתכנס לאותה אסטרטגיית רשת. ניתוק רשת מוחלט מגביל מדי — סוכנים חייבים <code>pip install</code>, <code>npm install</code> ו-<code>git clone</code>. גישה חופשית יוצרת סיכון אקספילטרציה. הפתרון בכולם: proxy עם אכיפת allowlist. אצל Anthropic — sandbox-runtime עם allowlist של דומיינים ו-egress מאומת JWT בסנדבוקס של Claude Web; אצל Vercel — just-bash שדורש allowlist מפורש של URLs עבור curl. <b>בידוד רשת התגלה כקריטי לא פחות מבידוד מערכת קבצים.</b></p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>מסגרת החלטה למי שבונה עכשיו</h2></div>
+    <p>המאמר מסתיים במפת החלטה פשוטה, ובתצפית על התבגרות השוק: "לפני שנה היית צריך להבין את זה לבד. עכשיו יש קוד פתוח מ-Anthropic, תשתית מנוהלת מ-Vercel, ודפוסים ברורים לעקוב אחריהם."</p>
+    <div class="fact-box">
+      <h4>איזה סנדבוקס לבחור?</h4>
+      <ul>
+        <li><b>פרימיטיבים של OS (bubblewrap/seatbelt):</b> כלי CLI לסביבה מקומית, כשאי אפשר להניח Docker</li>
+        <li><b>gVisor:</b> תשתית ענן על Kubernetes סטנדרטי, בלי קונפיגורציית nodes מיוחדת</li>
+        <li><b>Firecracker:</b> תשתית בשליטתכם, כשהבידוד עצמו הוא המוצר</li>
+        <li><b>סביבה מדומה (just-bash):</b> עיבוד טקסט וקבצים בלבד, כשמהירות מיידית חשובה מתאימות לבינאריים</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="takeaways">
+    <h3>מה לקחת מכאן</h3>
+    <ol>
+      <li>אין סנדבוקס "נכון" — יש סנדבוקס שמתאים לאילוצים: סביבת הרצה, תשתית, ומה שהמוצר מוכר.</li>
+      <li>אותו ארגון בוחר פתרונות שונים למוצרים שונים: Anthropic עם bubblewrap ל-CLI ו-gVisor לענן.</li>
+      <li>בידוד רשת חשוב כמו בידוד קבצים — וכולם מתכנסים ל-proxy עם allowlist, לא לניתוק מוחלט.</li>
+      <li>Firecracker שווה את התקורה רק כשהבידוד הוא המוצר; לרוב הצוותים gVisor או פרימיטיבי OS מספיקים.</li>
+      <li>השוק התבגר: קוד פתוח מ-Anthropic, תשתית מנוהלת מ-Vercel — אל תמציאו את זה מחדש.</li>
+    </ol>
+  </div>
+
+  <div class="pagenav">
+    <a href="15-sandboxed-execution-environment.html"><span class="label">→ הקודם</span>הסנדבוקס של Claude</a>
+    <a href="17-sandbox-comparison-2026.html"><span class="label">הבא ←</span>אלף דרכים לעשות סנדבוקס</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="display">מיכאל ליבשיץ · סוכני AI</div>
+      <small>סוכם ותורגם לעברית · יולי 2026</small>
+    </div>
+    <div><a href="https://michaellivs.com/blog/sandboxing-ai-agents-2026/">למאמר המקורי באנגלית ←</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>עיצוב כלים הוא קודם כול זרימה · מיכאל ליבשיץ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article-style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <span><a href="../index.html">→ חזרה לאינדקס</a> <span class="dot">●</span> michaellivs.com</span>
+      <span>15 בדצמבר 2025</span>
+    </div>
+    <div class="hero">
+      <span class="hero-kicker">כלים, סקילים וזיכרון<span class="sep">●</span>מאמר 6 מתוך 31</span>
+      <h1>עיצוב כלים הוא קודם כול <em>זרימה</em></h1>
+      <div class="hero-en">Tool Design is All About the Flow</div>
+      <p class="hero-sub">כלים הם לא "יכולות" שמעניקים למודל — הם נקודות ציון שמבנות את אופן החשיבה שלו. המאמר מציג את דפוס Search → View → Use: במקום להציף את המודל בהקשר ולבקש תשובה, מתכננים רצף מכוון של החלטות מדורגות.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>הבעיה: עומס קוגניטיבי מונוליטי</h2></div>
+    <p>רוב מערכות הסוכנים נכשלות כי הן מעמיסות: שופכים את כל ההקשר לתוך הפרומפט ומבקשים פלט בפעולה אחת. במבנה כזה המודל נדרש לעשות הכול בו-זמנית — לגלות מה הוא צריך, לשלוף את זה מנטלית, להסיק ממנו ולנסח תשובה. הגישה המונוליטית הזאת מייצרת יותר מדי רעש בשביל הסקה אפקטיבית. הטענה של המאמר הפוכה לאינטואיציה הרווחת: כלים הם לא יכולות שמוסיפים לסוכן, אלא <b>אמצעי ניווט שמכתיבים את מבנה ההסקה</b>.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>הדפוס: Search ← View ← Use</h2></div>
+    <p>הפתרון הוא פירוק הזרימה לשלושה שלבים מובחנים, שכל אחד מהם הוא החלטה מפורשת של המודל:</p>
+    <ul>
+      <li><b>Search:</b> מחזיר תקצירים בלבד — כותרות, snippets ומטא-דאטה, לא תוכן מלא. המודל רואה מועמדים בלי לשלם עליהם בטוקנים.</li>
+      <li><b>View:</b> טוען תוכן מלא רק כשהמודל בוחר בו במפורש. טוקנים נכנסים להקשר אך ורק כשהמודל קבע שהם נחוצים.</li>
+      <li><b>Use:</b> מקבע מידע בפלט כהחלטה מכוונת — וכ-checkpoint שמאפשר למערכת להפעיל פעולות המשך: "רכיבים מסוימים עשויים לדרוש פעולות המשך בעת שימוש".</li>
+    </ul>
+    <div class="fact-box">
+      <h4>הדפוס בשטח</h4>
+      <ul>
+        <li><code>Claude Code</code> טוען סקילים רק כשהם מופעלים — לא מראש</li>
+        <li>עוזרי קוד מחפשים פונקציות, צופים במימושים, ורק אז מפנים לקטעי קוד ספציפיים</li>
+        <li>ההקשר נשאר מינימלי עד שהוא באמת נדרש — זהו <code>progressive disclosure</code> בפעולה</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="pull">"זרימה מאולצת מנצחת חופש פתוח, בכל פעם."<small>"Constrained flow beats open freedom every time."</small></div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>מייצור לניווט: הכלים הם השטח</h2></div>
+    <p>העיקרון העמוק מאחורי הדפוס: הוא ממיר <b>בעיית ייצור לבעיית ניווט</b>. במקום לדרוש מהמודל להחזיק הכול בראש, נותנים לו "מפה לחצות. הכלים הם השטח" (the tools are the terrain). כל קריאת כלי היא צעד במסלול, וכל תוצאה מצמצמת את מרחב ההחלטה הבא. כך ההסקה מתפרסת על פני צעדים קטנים וממוקדים במקום קפיצה אחת עמוסה — והמודל מסיק טוב יותר, כי בכל רגע יש בהקשר שלו רק את מה שרלוונטי.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>שמירה על המסלול</h2></div>
+    <p>הדפוס לא אוכף את עצמו — הודעת המערכת חייבת לחזק את אילוצי הזרימה: לאסור עריכת קובץ בלי קריאה מוקדמת, לחסום מתן תשובה לפני שבוצע חיפוש, ולהחזיר את המודל למסלול המתוכנן כשהוא מנסה לקצר דרך. והתובנה החותמת: העיקרון חורג הרבה מעבר לאחזור מידע — הוא תקף ל<b>כל workflow שאפשר לפרק להחלטות מדורגות</b>. איפה שיש רצף החלטות, יש מקום לתכנן את השטח שהמודל ינווט בו.</p>
+  </section>
+
+  <div class="takeaways">
+    <h3>מה לקחת מכאן</h3>
+    <ol>
+      <li>כלים הם לא יכולות — הם נקודות ציון שמבנות את ההסקה של המודל. תכננו אותם כמסלול, לא כארגז כלים.</li>
+      <li>פצלו כל אחזור לשלושה שלבים: Search (תקצירים) → View (תוכן לפי בחירה) → Use (שימוש מכוון).</li>
+      <li>טוקנים נכנסים להקשר רק כשהמודל החליט שהוא צריך אותם — זו המהות של progressive disclosure.</li>
+      <li>חזקו את הזרימה בהודעת המערכת: אין עריכה בלי קריאה, אין תשובה בלי חיפוש.</li>
+      <li>הדפוס תקף לכל workflow שניתן לפרק להחלטות מדורגות — לא רק לאחזור מידע.</li>
+    </ol>
+  </div>
+
+  <div class="pagenav">
+    <a href="05-architecture-behind-claude-code.html"><span class="label">→ הקודם</span>הארכיטקטורה מאחורי Claude Code</a>
+    <a href="07-skills-arent-the-innovation.html"><span class="label">הבא ←</span>סקילים הם לא החדשנות</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="display">מיכאל ליבשיץ · סוכני AI</div>
+      <small>סוכם ותורגם לעברית · יולי 2026</small>
+    </div>
+    <div><a href="https://michaellivs.com/blog/tool-design-is-all-about-the-flow/">למאמר המקורי באנגלית ←</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

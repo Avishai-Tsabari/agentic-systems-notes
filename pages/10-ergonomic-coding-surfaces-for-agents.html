@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>משטחי קוד ארגונומיים לסוכנים (Code Mode) · מיכאל ליבשיץ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article-style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <span><a href="../index.html">→ חזרה לאינדקס</a> <span class="dot">●</span> michaellivs.com</span>
+      <span>15 במאי 2026</span>
+    </div>
+    <div class="hero">
+      <span class="hero-kicker">כלים, סקילים וזיכרון<span class="sep">●</span>מאמר 10 מתוך 31</span>
+      <h1>משטחי קוד ארגונומיים לסוכנים <em>(Code Mode)</em></h1>
+      <div class="hero-en">Ergonomic coding surfaces for agents</div>
+      <p class="hero-sub">במקום להצהיר על כלים עם סכמות JSON שנשרפות בקונטקסט בכל תור, תנו לסוכן סביבת ריצה שבה הוא כותב קוד שקורא ל-APIs כפונקציות. inference אחד, הרבה פעולות, dispatch דטרמיניסטי — אבל הקסם האמיתי הוא במה שממלאים את סביבת הריצה.</p>
+      <div class="hero-stats">
+        <div class="stat"><b>×275</b><span>יעילות CLI מול GitHub MCP (200 מול 55K טוקנים)</span></div>
+        <div class="stat"><b>28%</b><span>שיעור כשל MCP מול 0% ב-CLI (בנצ'מרק Scalekit)</span></div>
+        <div class="stat"><b>203</b><span>פלאגינים מוקלדים כ-globals ב-runline</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>הבעיה עם tool calling קלאסי</h2></div>
+    <p>קריאות כלים מסורתיות דורשות להצהיר על כל כלי עם שם, תיאור וסכמת JSON — והכול נטען לקונטקסט מראש, בכל סשן. שרתי <code>MCP</code> פופולריים כמו <code>Playwright MCP</code> (21 כלים, 13.7K טוקנים) או <code>Chrome DevTools MCP</code> (26 כלים, 18K טוקנים) שורפים 7–9% מחלון הקונטקסט לפני שהקלדתם תו אחד. Anthropic עצמם דיווחו על הגדרות כלים שצרכו <b>134K טוקנים לפני אופטימיזציה</b>. ומעבר לעלות: כל קריאת כלי היא סיבוב inference נפרד — פעולה אחת בכל פעם.</p>
+    <p>ההגדרה של Code Mode: הסוכן כותב כמה שורות קוד שקוראות לפונקציות, סביבת הריצה מריצה אותן, והסוכן מקבל תוצאה. "One inference pass, many actions, deterministic dispatch."</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>bash הוא אב-הטיפוס: לא כלי, משטח קוד</h2></div>
+    <p>המאמר מציג את <code>pi</code> של מריו זכנר כסוכן הקוד המעוצב ביותר: ארבעה primitives בלבד — <code>read</code>, <code>write</code>, <code>edit</code>, <code>bash</code> — וכל השאר זורם דרך המעטפת. שלוש תכונות הופכות את bash למשטח מנצח:</p>
+    <ul>
+      <li><b>המודל כבר דובר אותו:</b> טריליוני טוקנים של shell באימון — השטף חינם.</li>
+      <li><b>מתעד את עצמו בזמן ריצה:</b> <code>--help</code>, <code>man</code> וקונבנציות Unix — אין צורך בסכמה.</li>
+      <li><b>קומפוזבילי:</b> pipes, <code>&amp;&amp;</code> ו-redirects משרשרים פעולות בלי התערבות המודל.</li>
+    </ul>
+    <div class="fact-box">
+      <h4>המספרים שמאחורי הטענה</h4>
+      <ul>
+        <li>שרת GitHub MCP: כ-55,000 טוקנים של סכמות בהתחברות · <code>gh</code> CLI: כ-200 טוקנים דרך <code>--help</code> — פי 275 יעיל יותר</li>
+        <li>בנצ'מרק Scalekit: MCP יקר פי 4–32 למשימה מ-CLI, ונכשל ב-28% מהמקרים מול 0% כשלים ב-CLI</li>
+        <li>תקרת רוויה מעשית: כ-12–13 כלים לפני שהביצועים נשחקים</li>
+        <li>QuickJS מקומפל ל-WASM: בינארי של כ-210KB, cold start במילישניות</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="pull">"bash הוא לא כלי. bash הוא משטח קוד."<small>"Bash is not a tool. Bash is a coding surface."</small></div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>מעבר ל-bash: תזמור SaaS ב-TypeScript ו-Python</h2></div>
+    <p>bash מצוין לפעולות על המכונה, אבל נשבר בתזמור רב-APIs: לרוב מוצרי SaaS אין CLI, וה-CLIs הקיימים הם מעטפות REST דקות עם auth, pagination ו-rate limits לא עקביים. Cloudflare ו-Anthropic שחררו באופן בלתי-תלוי פתרונות כמעט זהים: <code>Cloudflare Code Mode</code> (TypeScript ב-isolate של Workers, APIs כמודולים מיובאים) ו-<code>Anthropic Code Execution with MCP</code> (Python בסנדבוקס, שרתי MCP כמודולים). הדפוס: שלוש אינטגרציות, ביטוי אחד, inference אחד — המודל לא מתכנן רצף קריאות ומחכה לכל תוצאה, הוא כותב תוכנית קטנה.</p>
+    <p>אבל יש trade-off כן שאף אחד לא מציין: כלים עולים <code>O(tools × turns)</code> — סכמות בכל תור, לנצח. Code Mode עולה <code>O(inferences × novel-namespaces)</code> — חייבים לגלות את ה-API לפני שמשתמשים בו, לפחות סיבוב אחד נוסף. לכן <b>כל סוכן קוד בפרודקשן עובד היברידי, בכוונה</b>: כלים למסלול החם והתדיר, Code Mode לזנב הארוך של יכולות רבות בתדירות נמוכה.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>runline: איך בונים bootstrap נכון</h2></div>
+    <p>הדוגמה המעשית של ליבשיץ היא <code>runline</code> — ספריית Code Mode לתזמור SaaS על גבי <code>QuickJS</code> ב-WASM: בלי syscalls, עם מגבלות זיכרון ו-CPU דטרמיניסטיות, רץ בכל מקום ש-<code>Bun</code> או <code>Node</code> רצים. סביבת הריצה מספקת 203 פלאגינים מוקלדים כ-globals (<code>github</code>, <code>linear</code>, <code>stripe</code>, <code>slack</code>...), כשהמבצעים עצמם רצים מחוץ לסנדבוקס ומנהלים OAuth, retries ו-rate limits. ארבע פונקציות גילוי — <code>actions.list</code>, <code>actions.find</code>, <code>actions.describe</code>, <code>actions.check</code> — מאפשרות לסוכן למשוך ידע לפי דרישה במקום קטלוג בקונטקסט.</p>
+    <p>התוצאה היא הסטת עומס קוגניטיבי: הסוכן לא בוחר HTTP client, לא בונה URLs, לא מטפל ב-429. כל ההחלטות האלו עוברות לשכבת ה-bootstrap, והחשיבה של הסוכן מצטמצמת ל"מה התוצאה אמורה להיות?". וזו התובנה שהפוסטים של הספקים פספסו: "החלק הקשה הוא במה ממלאים את סביבת הריצה — ה-globals המוקלדים, ה-API של הגילוי, מודל ה-auth, הגשר למארח. שם Code Mode באמת נהיה שימושי."</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>שלושה כללי עיצוב ל-bootstrap</h2></div>
+    <p>המאמר מסתיים בשלושה עקרונות, לפי סדר עדיפות: <b>(1)</b> בחרו משטח שהמודל כבר דובר — JavaScript, SQL, bash או Python, לא DSL מומצא; שטף הוא חינם ואין לו תחליף. <b>(2)</b> העבירו כל החלטה פר-קריאה אל ה-bootstrap — auth, retries, pagination, headers; קוד הסוכן צריך להיראות "כמו הפְּנים של כרטיס משימה של מהנדס ג'וניור", לא כמו README של SDK. <b>(3)</b> הוסיפו גילוי, לא קטלוגים — חשיפה הדרגתית עובדת ברמת ה-API בדיוק כמו ברמת הסקיל. והשאלה הפתוחה: האם ה-trade-off בין שטף לשטח פנים קבוע? bash מרמז שלא — מודלים כוונו עליו עד שמס הגילוי קרס. כשספק ראשון יכוון מודל על המשטח שלו, ה-trade-off יקרוס גם שם.</p>
+  </section>
+
+  <div class="takeaways">
+    <h3>מה לקחת מכאן</h3>
+    <ol>
+      <li>סכמות כלים בקונטקסט עולות ביוקר בכל תור; Code Mode משלם מחיר גילוי קטן וקבוע — בחרו לפי תדירות × כמות יכולות.</li>
+      <li>bash מנצח כי המודל דובר אותו, הוא מתעד את עצמו והוא קומפוזבילי — חפשו את אותן תכונות בכל משטח.</li>
+      <li>Code Mode אינו ניצחון אוניברסלי: סוכני פרודקשן עובדים היברידי — כלים למסלול החם, קוד לזנב הרחב.</li>
+      <li>העבודה הקשה היא ה-bootstrap: globals מוקלדים, גילוי לפי דרישה, ו-auth/retries/rate-limits מחוץ לקוד הסוכן.</li>
+      <li>"בחרו משטח שהמודל כבר דובר — ואז זוזו מדרכו של הסוכן."</li>
+    </ol>
+  </div>
+
+  <div class="pagenav">
+    <a href="09-building-napkin-memory-system-for-agents.html"><span class="label">→ הקודם</span>napkin: מערכת זיכרון</a>
+    <a href="11-reverse-engineering-claude-generative-ui.html"><span class="label">הבא ←</span>ה-UI הגנרטיבי של Claude</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="display">מיכאל ליבשיץ · סוכני AI</div>
+      <small>סוכם ותורגם לעברית · יולי 2026</small>
+    </div>
+    <div><a href="https://michaellivs.com/blog/ergonomic-coding-surfaces-for-agents/">למאמר המקורי באנגלית ←</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>משימות ב-Claude Code: תלות אחת פחות · מיכאל ליבשיץ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article-style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <span><a href="../index.html">→ חזרה לאינדקס</a> <span class="dot">●</span> michaellivs.com</span>
+      <span>23 בינואר 2026</span>
+    </div>
+    <div class="hero">
+      <span class="hero-kicker">ריבוי סוכנים ותיאום<span class="sep">●</span>מאמר 14 מתוך 31</span>
+      <h1>משימות ב-Claude Code: <em>תלות אחת פחות</em></h1>
+      <div class="hero-en">Claude Code Tasks: One Less Dependency</div>
+      <p class="hero-sub">גרפי משימות עם תלויות, מצב מתמשך ותיאום רב-סוכני — עד לא מזמן היה צריך כלים חיצוניים כמו Beads ו-Gas Town של סטיב יגה כדי לקבל אותם. עכשיו Anthropic בונה את הארכיטקטורה הזו ישירות לתוך Claude Code, וזה מדגים דפוס אסטרטגי רחב יותר: לצפות באקוסיסטם, לאמת, ואז להטמיע.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>בעיית "50 הדייטים הראשונים"</h2></div>
+    <p>המאמר נפתח בבעיה שסטיב יגה כינה "50 First Dates": סוכנים מאבדים קונטקסט בין סשנים. סוכן שמתעורר לסשן חדש לא מסוגל להבחין בין החלטות עדכניות לתוכניות שכבר התיישנו — כל בוקר הוא מתחיל מאפס, כמו בסרט. המסקנה: <b>מצב מתמשך (persistent state) ותלויות בין משימות הם לא מותרות אלא הכרח</b> לכל עבודה רב-סשנית או רב-סוכנית רצינית.</p>
+    <p>האקוסיסטם הקדים את הספק: שני פרויקטי קוד פתוח הוכיחו שהפתרון עובד. <code>Beads</code> מימש גרפי משימות עם תלויות, מצב מתמשך ותיאום רב-סוכני; <code>Gas Town</code> תיזמר 20–30 סוכנים שעובדים במקביל. "It works" — ועכשיו Anthropic בונה ארכיטקטורה מקבילה באופן נייטיבי.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>הפרימיטיבים החדשים: TaskUpdate והחברים</h2></div>
+    <p>הלב של היכולת החדשה הוא כלי <code>TaskUpdate</code>, שהופך רשימת TODO שטוחה לגרף תלויות אמיתי שסוכנים יכולים לחלוק:</p>
+    <div class="fact-box">
+      <h4>הפרימיטיבים בקוד</h4>
+      <ul>
+        <li><code>addBlocks</code> — מזהי משימות שהמשימה הזו חוסמת</li>
+        <li><code>addBlockedBy</code> — מזהי משימות שחוסמות אותה</li>
+        <li><code>owner</code> — שיוך משימה לסוכן בשם</li>
+        <li><code>status</code> — התקדמות מצב: <code>pending → in_progress → completed</code></li>
+        <li>ולצידו פרימיטיבים מתהווים נוספים: <code>launchSwarm</code> להרצת ריבוי סוכנים, <code>teammateCount</code> לגודל הצוות, <code>team_name</code> לתחימת scope, ו-<code>mode</code> לשליטת הרשאות</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="pull">"דבר אחד פחות להתקין. דבר אחד פחות לתחזק."<small>"One less thing to install. One less thing to maintain."</small></div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>תבנית העבודה המתהווה</h2></div>
+    <p>מהפרימיטיבים האלה מצטיירת שיטת עבודה שלמה בארבעה שלבים: המשתמש מתאר תוצאה רצויה ב-plan mode; Claude בונה גרף משימות עם תלויות מפורשות וקונטקסט לכל משימה; המשתמש סוקר ומאשר; ואז <code>launchSwarm</code> מריץ סוכנים במקביל, כשהם מתואמים דרך מצב המשימות המשותף. הגרף המשותף הוא בדיוק המנגנון שפותר את בעיית העברת הקונטקסט: כל סוכן רואה מה חסום, מה בבעלות מי, ומה הושלם — בלי להזדקק לרציונל המלא של האחרים.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>הדפוס האסטרטגי של Anthropic</h2></div>
+    <p>ליבשיץ ממסגר את המהלך כפרקטיקה חוזרת של Anthropic: לצפות בדפוסים שנולדים באקוסיסטם, לתת לקהילה לאמת אותם באימוץ אמיתי, ואז להטמיע את הפרימיטיבים שהוכיחו את עצמם לתוך מוצרי הליבה. ההשלכה למשתמש ברורה: מי שבנה workflows סביב Beads או Gas Town מקבל את אותו ערך בלי תלות חיצונית — בלי התקנה, בלי תחזוקה, בלי שכבת אינטגרציה שיכולה להישבר עם כל עדכון. וההשלכה לבוני כלים באקוסיסטם חדה לא פחות: כלי עזר מוצלח מסביב לפלטפורמה הוא תמיד מועמד להיבלע לתוכה.</p>
+  </section>
+
+  <div class="takeaways">
+    <h3>מה לקחת מכאן</h3>
+    <ol>
+      <li>אובדן קונטקסט בין סשנים ("50 First Dates") הופך מצב מתמשך וגרף תלויות לתשתית חובה לסוכנים.</li>
+      <li>הפרימיטיבים החדשים — addBlocks, addBlockedBy, owner, status — הופכים TODO שטוח לגרף תיאום רב-סוכני.</li>
+      <li>התבנית: תיאור תוצאה ← גרף משימות ← אישור ← launchSwarm עם מצב משותף.</li>
+      <li>Anthropic מאמצת דפוסים שהאקוסיסטם כבר אימת — צפו שכלי עזר מוצלחים ייבלעו לפלטפורמה.</li>
+      <li>העדיפו יכולת נייטיבית על תלות חיצונית כשהיא מגיעה: פחות התקנה, פחות תחזוקה, פחות שבירות.</li>
+    </ol>
+  </div>
+
+  <div class="pagenav">
+    <a href="13-agent-teams-built-a-c-compiler.html"><span class="label">→ הקודם</span>16 סוכנים בנו קומפיילר C</a>
+    <a href="15-sandboxed-execution-environment.html"><span class="label">הבא ←</span>הסנדבוקס של Claude</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="display">מיכאל ליבשיץ · סוכני AI</div>
+      <small>סוכם ותורגם לעברית · יולי 2026</small>
+    </div>
+    <div><a href="https://michaellivs.com/blog/claude-code-tasks-dependencies/">למאמר המקורי באנגלית ←</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

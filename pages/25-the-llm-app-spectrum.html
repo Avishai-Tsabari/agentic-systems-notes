@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ספקטרום אפליקציות ה-LLM · מיכאל ליבשיץ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article-style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <span><a href="../index.html">→ חזרה לאינדקס</a> <span class="dot">●</span> michaellivs.com</span>
+      <span>23 בפברואר 2026</span>
+    </div>
+    <div class="hero">
+      <span class="hero-kicker">מיפוי האקוסיסטם<span class="sep">●</span>מאמר 25 מתוך 31</span>
+      <h1>ספקטרום אפליקציות <em>ה-LLM</em></h1>
+      <div class="hero-en">The LLM app spectrum</div>
+      <p class="hero-sub">מקובץ HTML בודד ועד אפליקציית full-stack שנבנתה כולה ב-vibe coding — כל שכבה בספקטרום דורשת מהמודל כמות אחרת של החלטות. הטענה המרכזית: העתיד לא שייך למודלים שיודעים לבנות הכול, אלא לסביבות ריצה שפותרות את התשתית מראש ומשאירות למודל עבודה פשוטה.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>השכבה הכי לא מוערכת: קובץ HTML בודד</h2></div>
+    <p>בקצה הפשוט של הספקטרום נמצא קובץ <code>.html</code> עצמאי אחד — בלי deployment, בלי dependencies, בלי build step. ליבשיץ מכנה את השכבה הזו "הכי לא מוערכת" מסיבה פשוטה: <b>אין איפה להיכשל</b>. אין שרת, אין state, אין קונפיגורציה. פותחים את הקובץ בדפדפן וזה עובד.</p>
+    <p>זו לא רק קוריוז. <b>Simon Willison</b> תיעד את הגישה הזו בהרחבה ובנה בעצמו יותר מ-150 כלים כאלה — הוכחה שמדובר בשכבת פרודוקטיביות לגיטימית ולא בצעצוע. כשה-LLM צריך לייצר רק קובץ אחד סגור, שיעור ההצלחה שלו מזנק.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>SPA: המקום שבו ההחלטות מתחילות להצטבר</h2></div>
+    <p>צעד אחד למעלה נמצאות אפליקציות צד-לקוח עם ניהול state — מעקב תקציב שנשמר ב-<code>localStorage</code>, עורך markdown עם כמה טאבים. כאן שיעור הכישלונות עולה, אבל <b>לא בגלל שהטכנולוגיה קשה יותר</b>. הסיבה היא שהמודל נדרש לקבל יותר החלטות: איך נראה ה-state, איך מחלקים לקומפוננטות, איך שומרים נתונים. כל החלטה כזו היא הזדמנות לטעות, וטעויות ארכיטקטוניות מצטברות.</p>
+  </section>
+
+  <div class="pull">"האפליקציות הטובות ביותר לא יגיעו ממודלים שמשתפרים בבניית full-stack. הן יגיעו מסביבות ריצה שנעשות עשירות יותר, בזמן שהעבודה של המודל נשארת פשוטה."<small>"The best LLM apps won't come from models getting better at building full-stack applications. They'll come from runtimes getting richer while keeping the LLM's job simple."</small></div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>סביבות ריצה מוגבלות: תשתית בחינם</h2></div>
+    <p>השכבה המעניינת באמת היא <b>constrained runtimes</b> — פלטפורמות כמו <code>Claude Artifacts</code>, <code>Google Apps Script</code> ו-<code>Val Town</code>, שמגיעות עם סביבת ריצה, ספריות קומפוננטות, אימות משתמשים ופרסיסטנטיות מובנים. אחריות המודל מצטמצמת לייצור קומפוננטה אחת בלבד.</p>
+    <p>התובנה הקריטית: כל יכולת שהפלטפורמה מספקת היא תשתית שהמודל מקבל <b>"בחינם", בלי לחווט אותה בעצמו</b>. פחות חיווט משמעו פחות החלטות, ופחות החלטות משמען פחות באגים.</p>
+    <div class="fact-box">
+      <h4>הכלים לאורך הספקטרום</h4>
+      <ul>
+        <li><b>HTML בודד:</b> הגישה שתיעד Simon Willison — יותר מ-150 כלים עצמאיים שבנה בעצמו</li>
+        <li><b>סביבות מוגבלות:</b> <code>Claude Artifacts</code>, <code>Google Apps Script</code>, <code>Val Town</code></li>
+        <li><b>Full-stack ב-vibe coding:</b> <code>Lovable</code>, <code>Bolt</code>, <code>Replit Agent</code></li>
+        <li><b>נקודות הכשל של full-stack:</b> webhooks, אימות מול API-ים חיצוניים, ניהול secrets</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>הקצה השני: full-stack בהרמת יד</h2></div>
+    <p>כלים כמו <code>Lovable</code>, <code>Bolt</code> ו-<code>Replit Agent</code> מבטיחים חופש מקסימלי — והם אכן "עובדים באופן מפתיע לעיתים קרובות" עבור אפליקציות פשוטות. אבל הם נשברים בדיוק במקומות שבהם קומפוננטות צריכות לדבר זו עם זו בדרכים לא צפויות: webhooks, אימות מול API-ים חיצוניים, ואינטגרציה של ניהול secrets. שם המודל צריך לקבל את ההחלטות הקשות ביותר — ושם הוא נכשל.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>זה לא סולם מורכבות — זו חלוקת אחריות</h2></div>
+    <p>הטעות הנפוצה היא לקרוא את הספקטרום כסולם שצריך לטפס בו לעבר פתרונות מלאים יותר. ליבשיץ טוען שהציר האמיתי הוא אחר: <b>כמה מהסטאק פתור מראש לעומת כמה מיוצר על ידי המודל</b>. סביבה מוגבלת עם יכולות מובנות מנצחת ייצור full-stack לא כי המודל חלש, אלא כי היא מבטלת את הצורך בקבלת החלטות ארכיטקטוניות. המסקנה הפרקטית: אם אתם בונים מוצר סביב LLM, השקיעו בהעשרת ה-runtime — לא בציפייה שהמודל יפתור הכול.</p>
+  </section>
+
+  <div class="takeaways">
+    <h3>מה לקחת מכאן</h3>
+    <ol>
+      <li>קובץ HTML בודד הוא שכבת פרודוקטיביות אמיתית — אין שרת, אין state, אין מקום להיכשל.</li>
+      <li>שיעור הכישלונות של המודל עולה עם כמות ההחלטות שהוא צריך לקבל, לא עם הקושי הטכני.</li>
+      <li>סביבות ריצה מוגבלות (Artifacts, Apps Script, Val Town) נותנות למודל תשתית "בחינם" ומצמצמות את תפקידו לקומפוננטה אחת.</li>
+      <li>כלי full-stack נשברים סביב webhooks, אימות API ו-secrets — בדיוק היכן שנדרשות החלטות ארכיטקטוניות.</li>
+      <li>הציר הנכון להסתכל עליו: כמה מהסטאק פתור מראש לעומת כמה מיוצר על ידי ה-LLM.</li>
+    </ol>
+  </div>
+
+  <div class="pagenav">
+    <a href="24-three-ways-to-extend-an-agent-harness.html"><span class="label">→ הקודם</span>איך רתמות צומחות</a>
+    <a href="26-web-search-for-agents-2026.html"><span class="label">הבא ←</span>חיפוש רשת לסוכנים</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="display">מיכאל ליבשיץ · סוכני AI</div>
+      <small>סוכם ותורגם לעברית · יולי 2026</small>
+    </div>
+    <div><a href="https://michaellivs.com/blog/the-llm-app-spectrum/">למאמר המקורי באנגלית ←</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

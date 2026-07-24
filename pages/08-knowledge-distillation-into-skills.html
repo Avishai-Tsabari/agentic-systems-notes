@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>זיקוק ידע לסקילים דרך לולאות משוב · מיכאל ליבשיץ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article-style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <span><a href="../index.html">→ חזרה לאינדקס</a> <span class="dot">●</span> michaellivs.com</span>
+      <span>25 בפברואר 2026</span>
+    </div>
+    <div class="hero">
+      <span class="hero-kicker">כלים, סקילים וזיכרון<span class="sep">●</span>מאמר 8 מתוך 31</span>
+      <h1>זיקוק ידע לסקילים דרך <em>לולאות משוב</em></h1>
+      <div class="hero-en">Knowledge distillation into skills via feedback loops</div>
+      <p class="hero-sub">לסוכנים יש תחביר, אבל אין טעם. פרומפט טוב יותר לא יפתור את זה. המאמר מדגים, דרך בניית charts-cli, מתודולוגיה שיטתית לזיקוק ידע סמוי — טעם, דעות ו-gotchas — לסקיל קטן, דחוס ומוכח בוולידציה.</p>
+      <div class="hero-stats">
+        <div class="stat"><b>587→213</b><span>שורות בסקיל אחרי דחיסה (‎-63.7%)</span></div>
+        <div class="stat"><b>‎-59.5%</b><span>טוקנים: מ-3,700 ל-1,500</span></div>
+        <div class="stat"><b>14/14</b><span>סוכני ולידציה עברו בניסיון ראשון</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>הבעיה: תחביר בלי טעם</h2></div>
+    <p>"סוכנים יודעים תחביר. הם לא יודעים טעם. ואת זה אי אפשר לתקן בכתיבת פרומפטים טובים יותר." זו נקודת הפתיחה של המאמר, ומקרה הבוחן הוא <code>charts-cli</code> — כלי שהמחבר בנה (GitHub: <code>Michaelliv/charts-cli</code>) שממיר קונפיגורציות <code>ECharts</code> ב-JSON ל-SVG או PNG, תומך ב-12 סוגי תרשימים בפקודת pipe אחת: <code>echo '{"series":[...]}' | charts render -o chart.png</code>. הכלי עובד עם כל סוכן שמריץ CLI — <code>Claude Code</code>, <code>Pi</code>, <code>Codex</code>. אבל הפלט הדיפולטי של ECharts נראה מיושן — ופה נכנס הסקיל: 213 שורות של ידע אסתטי מזוקק.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>לולאת הזיקוק</h2></div>
+    <p>המתודולוגיה היא לולאה בת חמישה צעדים: כתוב כלל (או נחש מושכל) ← תן לסוכן לרנדר תרשים עם הסקיל ← בחן את הפלט ← עדכן את הסקיל ← חזור. הכוח שלה: "כל רינדור חשף בדיוק בעיה אחת. כל תיקון זיקק עוד דבר אחד שידעתי אבל לא ניסחתי." כך הצטברו כללים כמו רקע <code>backgroundColor: "#ffffff"</code> (נגד שקיפות בלתי-נראית ב-dark mode), פלטת צבעים מודרנית במקום הכחול הדיפולטי, פינות מעוגלות <code>borderRadius: [5,5,0,0]</code> לעמודות, ותוויות ערך מעל העמודות.</p>
+    <p>חלק מהידע פשוט <b>לא קיים בדוקומנטציה</b> — הוא מתגלה רק דרך שימוש: "שום כמות של קריאת דוקומנטציית ECharts לא הייתה מעלה את אלה."</p>
+    <div class="fact-box">
+      <h4>ידע שמתגלה רק בשימוש — ארבע דוגמאות</h4>
+      <ul>
+        <li><b>Candlestick:</b> בלי <code>yAxis.scale: true</code>, נרות בטווח 140–155 הופכים ל"רסיסים בלתי-נראים" כשהציר מתחיל מאפס</li>
+        <li><b>Pie/Donut:</b> דורשים ממדים גבוהים מהרגיל (<code>-W 800 -H 500</code>) כדי שלא ייחתכו תוויות</li>
+        <li><b>Gauge:</b> קשת התקדמות במקום מחוג — <code>progress.show: true</code>, <code>pointer.show: false</code>, ערך מרכזי בולט</li>
+        <li><b>Heatmap:</b> שוליים ימניים נוספים (<code>grid.right: 120</code>) כדי שמקרא ה-visualMap לא ידרוס את התרשים</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>דחיסה: מדוגמאות לעקרונות</h2></div>
+    <p>הגרסה הראשונה של הסקיל הייתה 587 שורות (~3,700 טוקנים) של בלוקי JSON מפורטים. התובנה האסטרטגית: המודל כבר מכיר את ECharts ברמת הבסיס — הוא יכול לשלוף סכמות בעצמו דרך <code>charts schema bar</code>. הסקיל צריך להכיל <b>רק דעות</b>: ערכים ספציפיים, gotchas לא-מובנים מאליהם, בחירות אסתטיות — לא מידע מבני מיותר. אז בלוקי ה-JSON הוחלפו בעקרונות בנקודות ("<code>barWidth: "50%"</code>, פינות מעוגלות, תוויות ערך למעלה") — והתוצאה: 213 שורות, ~1,500 טוקנים, בלי לוותר על אף אחד מ-12 סוגי התרשימים.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>ולידציה: 14 מתוך 14</h2></div>
+    <p>איך יודעים שהדחיסה לא שברה כלום? עם <code>nanny</code> (חבילת npm לתזמור משימות) הוקצו 14 סוכני-משנה, אחד לכל סוג תרשים. כל סוכן קיבל <b>רק</b> את הסקיל הדחוס ואת פלט <code>charts schema</code> — בלי הדוגמאות המפורטות ובלי הדוקומנטציה. התוצאה: "כל אחד ואחד מהם הפיק תרשים נקי ברינדור הראשון. 14/14." ההוכחה: העקרונות הדחוסים מספיקים, והדוגמאות המפורטות היו סתם עומס הקשר.</p>
+  </section>
+
+  <div class="pull">"יש לך ידע שאין למודל — טעם, דעות, לקחים שנרכשו בקושי. לולאת משוב מחלצת אותו, רינדור אחד בכל פעם. דחיסה מטהרת אותו. ולידציה מוכיחה אותו."<small>"You have knowledge the model doesn't… A feedback loop extracts it, one render at a time. Compression purifies it. Validation proves it."</small></div>
+
+  <div class="takeaways">
+    <h3>מה לקחת מכאן</h3>
+    <ol>
+      <li>טעם אסתטי לא נפתר בפרומפטים — הוא נזקק בלולאת משוב: כלל ← רינדור ← בחינה ← עדכון ← חזרה.</li>
+      <li>חלק מהידע החשוב ביותר מתגלה רק דרך שימוש, לא מקריאת דוקומנטציה.</li>
+      <li>סקיל טוב מכיל רק דעות — ערכים ספציפיים ו-gotchas — לא מידע שהמודל כבר יודע או יכול לשלוף בעצמו.</li>
+      <li>דחסו מדוגמאות מפורטות לעקרונות בנקודות: כאן ‎-63.7% שורות ו-‎-59.5% טוקנים בלי אובדן יכולת.</li>
+      <li>ולידציה עם סוכנים "נקיים" (כאן: 14/14 עם nanny) מוכיחה שהגרסה הדחוסה באמת מספיקה.</li>
+    </ol>
+  </div>
+
+  <div class="pagenav">
+    <a href="07-skills-arent-the-innovation.html"><span class="label">→ הקודם</span>סקילים הם לא החדשנות</a>
+    <a href="09-building-napkin-memory-system-for-agents.html"><span class="label">הבא ←</span>napkin: מערכת זיכרון לסוכנים</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="display">מיכאל ליבשיץ · סוכני AI</div>
+      <small>סוכם ותורגם לעברית · יולי 2026</small>
+    </div>
+    <div><a href="https://michaellivs.com/blog/knowledge-distillation-into-skills/">למאמר המקורי באנגלית ←</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

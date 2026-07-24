@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מיכאל ליבשיץ · סוכני AI — עמוד אחד</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f4f0e6;
+    --paper-deep: #ece6d6;
+    --ink: #16150f;
+    --ink-soft: #4c4a3f;
+    --ink-faint: #8a8676;
+    --cobalt: #1f3fbf;
+    --vermillion: #e04e1a;
+    --line: #d8d1bd;
+    --card: #faf7ef;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Assistant', sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 85% -10%, rgba(31,63,191,.07), transparent),
+      repeating-linear-gradient(0deg, transparent 0 31px, rgba(22,21,15,.028) 31px 32px);
+  }
+
+  .display { font-family: 'Secular One', sans-serif; font-weight: 400; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+
+  /* ---------- Hero ---------- */
+  header {
+    border-bottom: 3px solid var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+  .masthead {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 0; border-bottom: 1px solid var(--line);
+    font-size: 14px; font-weight: 600; letter-spacing: .06em; color: var(--ink-soft);
+  }
+  .masthead .dot { color: var(--vermillion); }
+  .hero { padding: 72px 0 64px; position: relative; }
+  .hero-kicker {
+    display: inline-block; background: var(--ink); color: var(--paper);
+    padding: 4px 14px; font-size: 14px; font-weight: 700; letter-spacing: .12em;
+    margin-bottom: 28px; animation: rise .7s ease both;
+  }
+  .hero h1 {
+    font-size: clamp(44px, 7.5vw, 92px);
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    max-width: 15ch;
+    animation: rise .7s .08s ease both;
+  }
+  .hero h1 em { font-style: normal; color: var(--cobalt); }
+  .hero-sub {
+    margin-top: 28px; max-width: 58ch; font-size: 19px; font-weight: 400;
+    color: var(--ink-soft); animation: rise .7s .16s ease both;
+  }
+  .hero-stats {
+    display: flex; flex-wrap: wrap; gap: 0; margin-top: 52px;
+    border: 1.5px solid var(--ink); background: var(--card);
+    animation: rise .7s .24s ease both;
+  }
+  .stat {
+    flex: 1 1 160px; padding: 20px 24px; border-inline-start: 1.5px solid var(--ink);
+  }
+  .stat:first-child { border-inline-start: none; }
+  .stat b { display: block; font-family: 'Secular One'; font-size: 34px; line-height: 1; color: var(--cobalt); }
+  .stat span { font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+  .hero-bg-num {
+    position: absolute; inset-inline-end: -40px; bottom: -70px;
+    font-family: 'Secular One'; font-size: 380px; line-height: 1;
+    color: transparent; -webkit-text-stroke: 1.5px rgba(31,63,191,.16);
+    pointer-events: none; user-select: none;
+  }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- Sections ---------- */
+  section { padding: 64px 0 24px; }
+  .sec-head {
+    display: flex; align-items: baseline; gap: 20px; margin-bottom: 10px;
+    border-bottom: 3px solid var(--ink); padding-bottom: 14px;
+  }
+  .sec-num {
+    font-family: 'Secular One'; font-size: 52px; line-height: 1; color: var(--vermillion);
+  }
+  .sec-head h2 { font-family: 'Secular One'; font-size: clamp(26px, 3.4vw, 40px); }
+  .sec-lede { color: var(--ink-soft); font-size: 17px; margin: 14px 0 30px; max-width: 70ch; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; }
+
+  .card {
+    background: var(--card); border: 1.5px solid var(--ink);
+    padding: 22px 24px 20px; position: relative;
+    box-shadow: 4px 4px 0 rgba(22,21,15,.9);
+    transition: transform .18s ease, box-shadow .18s ease;
+    display: flex; flex-direction: column;
+  }
+  .card:hover { transform: translate(-2px, -3px); box-shadow: 7px 8px 0 var(--cobalt); }
+  .card-date {
+    font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--vermillion);
+    margin-bottom: 8px;
+  }
+  .card h3 { font-family: 'Secular One'; font-size: 20px; line-height: 1.3; margin-bottom: 6px; }
+  .card h3 a { color: inherit; text-decoration: none; }
+  .card h3 a:hover { color: var(--cobalt); }
+  .card-en { font-size: 12.5px; color: var(--ink-faint); direction: ltr; text-align: left; margin-bottom: 12px; font-weight: 500; }
+  .card p { font-size: 15.5px; color: var(--ink-soft); flex: 1; }
+  .card .fact {
+    margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line);
+    font-size: 13.5px; font-weight: 600; color: var(--cobalt);
+  }
+  .card.wide { grid-column: span 2; background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .card.wide h3, .card.wide h3 a { color: var(--paper); }
+  .card.wide h3 a:hover { color: #9fb2ff; }
+  .card.wide p { color: #c9c5b4; }
+  .card.wide .fact { color: #ffb08e; border-top-color: #3c3a30; }
+  .card.wide:hover { box-shadow: 7px 8px 0 var(--vermillion); }
+
+  /* ---------- Footer ---------- */
+  footer {
+    margin-top: 80px; border-top: 3px solid var(--ink); background: var(--ink); color: var(--paper);
+  }
+  footer .wrap { padding: 44px 32px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; }
+  footer .display { font-size: 26px; }
+  footer a { color: #9fb2ff; text-decoration: none; font-weight: 600; }
+  footer a:hover { text-decoration: underline; }
+  footer small { color: #8a8676; font-size: 13.5px; }
+
+  @media (max-width: 760px) {
+    .card.wide { grid-column: span 1; }
+    .hero-bg-num { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <span>michaellivs.com <span class="dot">●</span> תגית: agents</span>
+      <span>נובמבר 2025 — מאי 2026</span>
+    </div>
+    <div class="hero">
+      <span class="hero-kicker display">עמוד אחד · כל הכתיבה על סוכנים</span>
+      <h1 class="display">מיכאל ליבשיץ על <em>סוכני AI</em>: מהאנטומיה ועד האנרכיה</h1>
+      <p class="hero-sub">
+        סיכום מרוכז של 31 מאמרים שכתב מיכאל ליבשיץ על בניית סוכני בינה מלאכותית — רתמות (harnesses), עיצוב כלים, הנדסת הקשר, ארגזי חול, אבטחת סודות, תיאום רב־סוכני, ומה שכל זה עושה למקצוע התוכנה. מסודר לפי שישה צירים תמטיים, מהיסודות אל הדעות.
+      </p>
+      <div class="hero-stats">
+        <div class="stat"><b>31</b><span>מאמרים</span></div>
+        <div class="stat"><b>6</b><span>צירים תמטיים</span></div>
+        <div class="stat"><b>7</b><span>חודשי כתיבה</span></div>
+        <div class="stat"><b>3</b><span>כלים בקוד פתוח: psst · napkin · agent-harness</span></div>
+      </div>
+      <div class="hero-bg-num">31</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ======== 1. Foundations ======== -->
+<section>
+  <div class="sec-head"><span class="sec-num">01</span><h2>היסודות: אנטומיה, רתמה והנדסת הקשר</h2></div>
+  <p class="sec-lede">חוט השדרה של הבלוג: מהם רכיבי היסוד של מערכת סוכנית, ולמה השכבה החשובה באמת היא לא המודל אלא ה"רתמה" שסביבו — ניהול מצב, תנאי עצירה והזרקת הקשר.</p>
+  <div class="cards">
+    <div class="card wide">
+      <div class="card-date">28 בנובמבר 2025</div>
+      <h3><a href="pages/01-anatomy-of-agentic-systems.html">אנטומיה של מערכות סוכניות</a></h3>
+      <div class="card-en">Anatomy of agentic systems</div>
+      <p>הפריימר המכונן: כל סוכן מורכב מחמישה רכיבים — מודל, לולאה, כלים, חלון הקשר ופרומפט מערכת — ועיצוב סוכנים הוא ניהול דינמיקה התנהגותית דרך נקודות התערבות, לא תכנות קלאסי.</p>
+      <div class="fact">התובנה המרכזית: "התנהגות LLM היא דביקה" — דפוסים מהתורות הראשונות מחזקים את עצמם.</div>
+    </div>
+    <div class="card">
+      <div class="card-date">20 בדצמבר 2025</div>
+      <h3><a href="pages/02-agent-harness.html">רתמת הסוכן</a></h3>
+      <div class="card-en">The Agent Harness</div>
+      <p>פריימוורקים מטפלים בלולאה הבסיסית אך משאירים התנהגויות קריטיות לא מוגדרות. ההצעה: "רתמה" אגנוסטית שמנהלת מצב שיחה, תזכורות, תנאי עצירה ואכיפת כלים.</p>
+      <div class="fact">שבע התנהגויות ליבה + מפרט פתוח ב-GitHub.</div>
+    </div>
+    <div class="card">
+      <div class="card-date">19 בדצמבר 2025</div>
+      <h3><a href="pages/03-context-engineering-open-call.html">להנדסת הקשר אין מנוע</a></h3>
+      <div class="card-en">Context Engineering Has No Engine</div>
+      <p>"הנדסת הקשר" היא באזוורד בלי דיסציפלינה — בפועל זו שרשור מחרוזות אד-הוק. קריאה פתוחה לבנות מנוע אמיתי: היסטוריה שאילתתית, רכיבים ניתנים לרינדור וכללי הזרקה ריאקטיביים.</p>
+      <div class="fact">צנרת מוצעת: Event Store ← Rule Engine ← Queue ← Renderer.</div>
+    </div>
+    <div class="card">
+      <div class="card-date">22 במרץ 2026</div>
+      <h3><a href="pages/04-system-reminders-steering-agents.html">תזכורות מערכת: איך Claude Code מכוון את עצמו</a></h3>
+      <div class="card-en">System reminders — how Claude Code steers itself</div>
+      <p>Claude Code מזריק לעצמו הודעות באירועי מחזור-חיים לפי מצב השיחה — דחיפות רכות שמנצלות את היררכיית האמון של המודל, במקום חסימות קשיחות.</p>
+      <div class="fact">37 תזכורות מערכת שונות; מימוש קוד פתוח: pi-system-reminders.</div>
+    </div>
+    <div class="card">
+      <div class="card-date">30 בינואר 2026</div>
+      <h3><a href="pages/05-architecture-behind-claude-code.html">הארכיטקטורה מאחורי מיליארד הדולר של Claude Code</a></h3>
+      <div class="card-en">The architecture behind Claude Code's $1B run-rate</div>
+      <p>ההימור המנצח: ארבע פרימיטיבות אוניברסליות — קריאה, כתיבה, עריכה ו-bash — במקום כלים ייעודיים לכל פעולה. כתיבה כפעולות קבצים ו-CLI קיימים למערכות חיצוניות.</p>
+      <div class="fact">סוכן "d0" של Vercel: פי 3.5 מהיר יותר ו-100% הצלחה אחרי המעבר.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== 2. Tools & Skills ======== -->
+<section>
+  <div class="sec-head"><span class="sec-num">02</span><h2>כלים, סקילים וזיכרון: ניווט במקום ג'נרציה</h2></div>
+  <p class="sec-lede">עיקרון חוזר: אל תציפו את המודל בהקשר — תנו לו לנווט. חשיפה הדרגתית (progressive disclosure) היא הרעיון שמאחד עיצוב כלים, סקילים, זיכרון ואפילו UI גנרטיבי.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-date">15 בדצמבר 2025</div>
+      <h3><a href="pages/06-tool-design-is-all-about-the-flow.html">עיצוב כלים הוא קודם כול זרימה</a></h3>
+      <div class="card-en">Tool Design is All About the Flow</div>
+      <p>כשלי סוכנים נובעים מהצפת הקשר בבת אחת. הפתרון: זרימות רב-שלביות מכוונות — חיפוש ← צפייה ← שימוש — שהופכות "בעיית ג'נרציה לבעיית ניווט".</p>
+    </div>
+    <div class="card">
+      <div class="card-date">14 בינואר 2026</div>
+      <h3><a href="pages/07-skills-arent-the-innovation.html">סקילים הם לא החדשנות</a></h3>
+      <div class="card-en">Skills aren't the innovation</div>
+      <p>פורמט הקובץ אינו פריצת הדרך — החשיפה ההדרגתית היא: הסוכן רואה רק רשימת שמות ותיאורים, וההוראות המלאות נטענות רק בהפעלה. דפוס שכל פריימוורק יכול לממש באחר צהריים.</p>
+    </div>
+    <div class="card">
+      <div class="card-date">25 בפברואר 2026</div>
+      <h3><a href="pages/08-knowledge-distillation-into-skills.html">זיקוק ידע לסקילים דרך לולאות משוב</a></h3>
+      <div class="card-en">Knowledge distillation into skills</div>
+      <p>לסוכנים יש תחביר אך אין שיפוט אסתטי. הפתרון: לולאות render-observe-fix שמזקקות ידע שקט לסקיל מהודק ומאומת.</p>
+      <div class="fact">סקיל הגרפים נדחס מ-587 ל-213 שורות (59%-) ועדיין הניב גרפים מושלמים.</div>
+    </div>
+    <div class="card">
+      <div class="card-date">16 במרץ 2026</div>
+      <h3><a href="pages/09-building-napkin-memory-system-for-agents.html">napkin: מערכת זיכרון לסוכנים</a></h3>
+      <div class="card-en">Building napkin</div>
+      <p>זיכרון מקומי שדוחה embeddings לטובת ניווט מודרך: לתת למודל הגדול מפה של הידע ולסמוך עליו שידע היכן לחפש, במקום לתת למודל embedding קטן להחליט.</p>
+      <div class="fact">ארבע רמות חשיפה: NAPKIN.md ← מפת TF-IDF ← חיפוש BM25 ← קריאת קבצים.</div>
+    </div>
+    <div class="card wide">
+      <div class="card-date">15 במאי 2026</div>
+      <h3><a href="pages/10-ergonomic-coding-surfaces-for-agents.html">משטחי קוד ארגונומיים לסוכנים (Code Mode)</a></h3>
+      <div class="card-en">Ergonomic coding surfaces for agents</div>
+      <p>לתת לסוכן לכתוב ולהריץ קוד במקום לקרוא לכלים עם סכמות — חוסך טוקנים ולייטנסי, אבל זה טרייד-אוף: כלים עדיין מנצחים בפעולות תכופות, וקוד מנצח כשמרחב היכולות גדול או לא חסום.</p>
+      <div class="fact">שרת ה-MCP של GitHub: ~55,000 טוקנים של סכמות, לעומת ~200 טוקנים לגילוי אותו משטח דרך gh — פי 275.</div>
+    </div>
+    <div class="card">
+      <div class="card-date">13 במרץ 2026</div>
+      <h3><a href="pages/11-reverse-engineering-claude-generative-ui.html">הנדסה-לאחור של ה-UI הגנרטיבי של Claude</a></h3>
+      <div class="card-en">Reverse-engineering Claude's generative UI</div>
+      <p>איך Anthropic מרנדרת HTML אינטראקטיבי בתוך השיחה — ואיך המחבר בנה את הדפוס מחדש לסוכן טרמינל, עם דיפים של morphdom לרינדור סטרימינג ללא הבהובים.</p>
+      <div class="fact">הנחיות עיצוב נטענות בעצלנות דרך כלי read_me — שוב חשיפה הדרגתית.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== 3. Multi-agent ======== -->
+<section>
+  <div class="sec-head"><span class="sec-num">03</span><h2>ריבוי סוכנים: תיאום והעברת הקשר</h2></div>
+  <p class="sec-lede">להוסיף סוכנים זה קל; להעביר ביניהם הבנה זה קשה. כל handoff הוא דחיסה אבדנית — והשאלה מתי לפצל עבודה היא שאלת תלות-הקשר, לא שאלת כוח מחשוב.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-date">10 בפברואר 2026</div>
+      <h3><a href="pages/12-multi-agent-context-transfer.html">הבעיה הקשה ברב-סוכני היא העברת הקשר</a></h3>
+      <div class="card-en">Multi-agent context transfer</div>
+      <p>פצלו משימות רק כשהתוצרים הם ממשקים שמסבירים את עצמם; השאירו עבודה אצל סוכן אחד כשהשלב הבא צריך לדעת <b>למה</b> התקבלו החלטות, לא רק <b>מה</b> יוצר.</p>
+    </div>
+    <div class="card wide">
+      <div class="card-date">6 בפברואר 2026</div>
+      <h3><a href="pages/13-agent-teams-built-a-c-compiler.html">מה 16 סוכנים שבנו קומפיילר C מלמדים על תיאום</a></h3>
+      <div class="card-en">What 16 parallel agents building a C compiler teaches</div>
+      <p>ניתוח הניסוי של Anthropic: ‏16 סוכני Claude על ריפו Git משותף, ללא מתאם מרכזי — סמנטיקת ה-merge של Git שימשה כמנגנון תיאום מבוזר. הלקח: אפקטיביות מקבילית תלויה ביכולת הפירוק של המשימה.</p>
+      <div class="fact">‏~100,000 שורות קוד בשבועיים, בתקציב 20,000$, ‏99% הצלחה במבחני GCC — והקומפיילר בנה את Linux, SQLite ו-FFmpeg.</div>
+    </div>
+    <div class="card">
+      <div class="card-date">23 בינואר 2026</div>
+      <h3><a href="pages/14-claude-code-tasks-dependencies.html">משימות ב-Claude Code: תלות אחת פחות</a></h3>
+      <div class="card-en">Claude Code Tasks: One Less Dependency</div>
+      <p>Anthropic מטמיעה גרף משימות עם תלויות, סטטוסים ובעלויות היישר לתוך Claude Code — פתרון "בעיית 50 הדייטים הראשונים" של סוכנים שמאבדים הקשר בין סשנים.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======== 4. Sandboxes & Security ======== -->
+<section>
+  <div class="sec-head"><span class="sec-num">04</span><h2>ארגזי חול וסודות: אבטחה כמאפשר</h2></div>
+  <p class="sec-lede">הציר המעשי ביותר: איך נותנים לסוכן גישת bash מלאה בלי לפחד — ואיך מסתירים ממנו סודות. כולל psst, כלי קוד פתוח של המחבר, ומשחק Capture-the-Flag נגד Claude עצמו.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-date">29 בנובמבר 2025</div>
+      <h3><a href="pages/15-sandboxed-execution-environment.html">הנדסה-לאחור של הסנדבוקס של Claude</a></h3>
+      <div class="card-en">Reverse-engineering Claude's sandbox</div>
+      <p>הממצא: Claude לא חוסם רשת — הוא מנתב תעבורה דרך פרוקסי יציאה שמאמת מול allowlist מקודד ב-JWT. המחבר בנה גרסה משלו על gVisor.</p>
+      <div class="fact">המימוש העצמי: cold start חציוני של ~439ms ו-~25MB לסשן.</div>
+    </div>
+    <div class="card">
+      <div class="card-date">11 בינואר 2026</div>
+      <h3><a href="pages/16-sandboxing-ai-agents-2026.html">למה Anthropic ו-Vercel בחרו סנדבוקסים שונים</a></h3>
+      <div class="card-en">Why Anthropic and Vercel chose different sandboxes</div>
+      <p>ארבע גישות בידוד נבחרות לפי אילוצים תפעוליים, לא לפי יכולת הנדסית. אבל כל מימוש רציני מתכנס לאותו דפוס: בידוד רשת דרך allowlist ליציאה.</p>
+      <div class="fact">Firecracker microVM עולה ב-125ms~ עם ~5MB תקורה.</div>
+    </div>
+    <div class="card">
+      <div class="card-date">2 בפברואר 2026</div>
+      <h3><a href="pages/17-sandbox-comparison-2026.html">אלף דרכים לעשות סנדבוקס לסוכן</a></h3>
+      <div class="card-en">A thousand ways to sandbox an agent</div>
+      <p>השדה התגבש לשלוש גישות מוכחות: סביבות מדומות, בידוד ברמת מערכת ההפעלה ו-microVMs. סנדבוקס הוא מאפשר (גישת bash בטוחה), לא מגביל.</p>
+    </div>
+    <div class="card">
+      <div class="card-date">22 בדצמבר 2025</div>
+      <h3><a href="pages/18-psst-secrets-for-agents.html">psst 🤫 — כי הסוכן לא צריך לדעת את הסודות שלכם</a></h3>
+      <div class="card-en">psst: secrets for agents</div>
+      <p>כלי CLI שמזריק סודות לסביבת ה-subprocess ברגע הריצה: הסוכן מתזמר פקודות שמשתמשות ב-credentials בלי לראות את הערכים לעולם. הצפנת AES-256-GCM, מפתחות ב-keychain.</p>
+    </div>
+    <div class="card">
+      <div class="card-date">26 בדצמבר 2025 · 12 בינואר 2026</div>
+      <h3><a href="pages/19-psst-v013.html">psst v0.1.3 ו-v0.2.0: מיסוך, סביבות וסריקה</a></h3>
+      <div class="card-en">psst v0.1.3 + v0.2.0</div>
+      <p>שני שחרורים: מיסוך פלט אוטומטי (כל סוד ב-stdout מוחלף ב-[REDACTED]), סביבות dev/prod נפרדות, פקודת psst run ו-hook שחוסם קומיטים עם סודות. <a href="pages/20-psst-v020.html" style="color:var(--cobalt)">‏v0.2.0 ←</a></p>
+    </div>
+    <div class="card">
+      <div class="card-date">24 בינואר 2026</div>
+      <h3><a href="pages/21-playing-ctf-with-claude.html">משחק Capture the Flag נגד Claude</a></h3>
+      <div class="card-en">Playing CTF with Claude</div>
+      <p>רד-טים עצמי: המחבר מאתגר את Claude Code לחלץ סודות מ-psst. הגנה שכבתית מבוססת hooks עצרה את כל ארבע המתקפות.</p>
+      <div class="fact">ניסיון אחד כלל 27 קריאות כלים לאורך 30 תורות — בלי לחלץ את הסוד.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== 5. Ecosystem surveys ======== -->
+<section>
+  <div class="sec-head"><span class="sec-num">05</span><h2>מיפוי האקוסיסטם: סקרים והשוואות</h2></div>
+  <p class="sec-lede">סדרת סקרי עומק של השטח: סוכני טרמינל, סוכנים אישיים, שימוש בדפדפן, חיפוש רשת — עם מוטיב חוזר של פערים גדולים בין בנצ'מרקים למציאות.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-date">5 בפברואר 2026</div>
+      <h3><a href="pages/22-cli-coding-agents-compared.html">כל סוכני הקוד לטרמינל, בהשוואה</a></h3>
+      <div class="card-en">Every CLI coding agent, compared</div>
+      <p>סקר של 36 סוכני טרמינל — החזית הרצינית של קוד עם AI. השדה התגבש סביב ארבעה שחקנים: OpenCode, ‏Gemini CLI, ‏Claude Code ו-Codex CLI.</p>
+    </div>
+    <div class="card">
+      <div class="card-date">22 בפברואר 2026</div>
+      <h3><a href="pages/23-personal-ai-agents-compared.html">אקוסיסטם ה-Claw: ‏12 סוכנים אישיים תחת הסכין</a></h3>
+      <div class="card-en">The Claw ecosystem: 12 personal agents, dissected</div>
+      <p>ניתוח 12 סוכנים אישיים בהודעות (WhatsApp/Telegram) בשלוש ארכיטקטורות. תובנה: ממשקי הודעות יוצרים ביצוע "חסר עקבות" — רואים תוצאה, לא את הכלים שרצו.</p>
+      <div class="fact">MimiClaw מריץ לולאת ReAct על מיקרו-בקר ESP32 ב-5$.</div>
+    </div>
+    <div class="card">
+      <div class="card-date">22 בפברואר 2026</div>
+      <h3><a href="pages/24-three-ways-to-extend-an-agent-harness.html">סקילים, פורקים וניתוח-עצמי: איך רתמות צומחות</a></h3>
+      <div class="card-en">Skills, forks, and self-surgery</div>
+      <p>שלוש פילוסופיות הרחבה (Claude Code, ‏NanoClaw, ‏Pi) שנבדלות במיקום המורכבות — אך כולן מתכנסות לאותו מצע: "קבצים ו-CLIs. לא פריימוורקים, לא dependency injection".</p>
+    </div>
+    <div class="card">
+      <div class="card-date">23 בפברואר 2026</div>
+      <h3><a href="pages/25-the-llm-app-spectrum.html">ספקטרום אפליקציות ה-LLM</a></h3>
+      <div class="card-en">The LLM app spectrum</div>
+      <p>מיפוי אפליקציות לפי כמה תשתית פתורה מראש לעומת מג'ונרטת. ההצלחה תלויה פחות ביכולת המודל ויותר בצמצום מה שהוא נדרש להחליט.</p>
+    </div>
+    <div class="card">
+      <div class="card-date">26 במרץ 2026</div>
+      <h3><a href="pages/26-web-search-for-agents-2026.html">חיפוש רשת לסוכנים ב-2026</a></h3>
+      <div class="card-en">Web Search for Agents in 2026</div>
+      <p>סקר 17+ ממשקי חיפוש בארבע קטגוריות. אין מנצח ברור, הבנצ'מרקים סותרים זה את זה, ואיכות חילוץ התוכן חשובה לא פחות מאיכות החיפוש.</p>
+      <div class="fact">פער של 55 נקודות בציוני "טריות" בין ספקים על שאילתות רגישות-זמן.</div>
+    </div>
+    <div class="card">
+      <div class="card-date">4 במאי 2026</div>
+      <h3><a href="pages/27-state-of-browser-use-2026.html">מצב השימוש בדפדפן, מאי 2026</a></h3>
+      <div class="card-en">State of Browser Use, May 2026</div>
+      <p>הבנצ'מרקים מנופחים: ‏87–99% על WebVoyager מול 30–65% על אתרים אמיתיים עם אימות ו-CAPTCHA. הזרקת פרומפט היא הבעיה הארכיטקטונית הפתוחה שחוסמת פרודקשן.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======== 6. Opinions ======== -->
+<section>
+  <div class="sec-head"><span class="sec-num">06</span><h2>הדעות: מה זה עושה למקצוע</h2></div>
+  <p class="sec-lede">הרובד הפילוסופי: כשהביצוע הופך זול ושופע, מה קורה לתהליכים, ל-evals, לבעלות על קוד — ולמהנדס עצמו.</p>
+  <div class="cards">
+    <div class="card wide">
+      <div class="card-date">4 במרץ 2026</div>
+      <h3><a href="pages/28-software-engineering-anarchist.html">האנרכיסט של הנדסת התוכנה</a></h3>
+      <div class="card-en">The Software Engineering Anarchist</div>
+      <p>כשסוכנים הופכים ביצוע לשופע וזול, תהליכים שנבנו לביצוע נדיר (ספרינטים, story points) מתיישנים — וצוואר הבקבוק עובר לשיפוט. "אנרכיה" = חוזים וולונטריים בין אנשים מוכשרים במקום מבנה כפוי: מפרטים וקריטריוני קבלה, כשהשיפוט חי הכי קרוב לבעיה.</p>
+      <div class="fact">"צוותים מְשַׁחְרְרִים עם מסמך של שני עמודים וצי של סוכנים."</div>
+    </div>
+    <div class="card">
+      <div class="card-date">10 בפברואר 2026</div>
+      <h3><a href="pages/29-your-eval-sucks.html">ה-Eval שלך גרוע ואף אחד לא בא להציל אותך</a></h3>
+      <div class="card-en">Your Eval Sucks and Nobody Is Coming to Save You</div>
+      <p>מסגרות eval שבורות: הן גורמות ל-overfitting של הפרומפט לדאטהסט ובודקות רק את "ההודעה הראשונה". התיקון אינו מטריקות טובות יותר אלא dogfooding ועקרונות הנדסת הקשר.</p>
+    </div>
+    <div class="card">
+      <div class="card-date">21 בינואר 2026</div>
+      <h3><a href="pages/30-understanding-code-you-didnt-write.html">אני מבין את הקוד שלי. אני פשוט לא יודע אותו.</a></h3>
+      <div class="card-en">I Understand My Code. I Just Don't Know It.</div>
+      <p>פרדוקס הג'נרציה: מבינים את הקוד קונספטואלית אך בלי ההיכרות העמוקה שמגיעה מכתיבה. "הצריכה היא צוואר הבקבוק החדש" — הקושי עבר מכתיבה להבנה וסקירה.</p>
+    </div>
+    <div class="card">
+      <div class="card-date">18 בינואר 2026</div>
+      <h3><a href="pages/31-open-responses-missing-spec.html">Open Responses פותר את הבעיה הלא נכונה</a></h3>
+      <div class="card-en">Open Responses Solves the Wrong Problem</div>
+      <p>הספק מתקנן פורמטי תגובה — בעיה שכבר נפתרה — ומתעלם מהקשה באמת: התאוששות חיננית מכשלים באמצע סטרים על פני ספקים עם סמנטיקת שגיאות לא עקבית.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="display">מיכאל ליבשיץ · סוכני AI</div>
+      <small>‏31 מאמרים, נובמבר 2025 – מאי 2026 · סוכם ותורגם לעברית, יולי 2026</small>
+    </div>
+    <div><a href="https://michaellivs.com/tags/agents/">michaellivs.com/tags/agents ←</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

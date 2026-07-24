@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>רתמת הסוכן · מיכאל ליבשיץ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article-style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <span><a href="../index.html">→ חזרה לאינדקס</a> <span class="dot">●</span> michaellivs.com</span>
+      <span>20 בדצמבר 2025</span>
+    </div>
+    <div class="hero">
+      <span class="hero-kicker">היסודות · אנטומיה ורתמה<span class="sep">●</span>מאמר 2 מתוך 31</span>
+      <h1>רתמת <em>הסוכן</em></h1>
+      <div class="hero-en">The Agent Harness</div>
+      <p class="hero-sub">פריימוורקים כמו LangChain ו-CrewAI פותרים יפה את לולאת הסוכן — אבל משאירים לא-מוגדר בדיוק את מה שמפריד בין סוכן שעובד לסוכן שיוצא משליטה. המאמר מגדיר שכבת הפשטה חדשה: "רתמה" שעוטפת את הלולאה, צופה בשיחה, אוכפת כללים ומזריקה הקשר.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>מה שהפריימוורקים לא מגדירים</h2></div>
+    <p>הפריימוורקים הקיימים — <code>LangChain</code>, <code>CrewAI</code>, <code>Vercel AI SDK</code> — מטפלים היטב בלולאת הליבה: קריאה לכלים, פרסור, טיפול בשגיאות. אבל חמישה תחומים קריטיים נשארים בחוץ, וכל צוות ממציא אותם מחדש בקוד דבק:</p>
+    <ul>
+      <li><b>לוגיקת עצירה:</b> יש <code>maxSteps</code> ו-<code>stopConditions</code>, אבל הם מנותקים ממצב השיחה. עצירה על סמך "מה כבר נוסה, מה נכשל, כמה הצטבר" דורשת קוד חיצוני.</li>
+      <li><b>נקודות הזרקת הקשר:</b> אין גישה סטנדרטית לשאלה איפה מזריקים — הודעת מערכת, הודעת משתמש או תגובת כלי.</li>
+      <li><b>רינדור פלטי כלים:</b> ל-UI צריך <code>JSON</code>, למודל עדיף markdown, XML או פרוזה — צרכנים שונים, פורמטים שונים.</li>
+      <li><b>אכיפת התנהגות כלים:</b> כללים כמו "קרא לפני עריכה" או "אשר לפני מחיקה" ממומשים ידנית בכל פרויקט.</li>
+      <li><b>חיזוק אילוצים:</b> אין דרך סטנדרטית להזכיר למודל את המגבלות שלו לאורך השיחה.</li>
+    </ul>
+  </section>
+
+  <div class="pull">"אלה לא מקרי קצה. הם ההבדל בין סוכן שעובד לבין סוכן שיוצא משליטה."<small>"These aren't edge cases. They're the difference between an agent that works and one that spirals."</small></div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>שבע ההתנהגויות של הרתמה</h2></div>
+    <p>הפתרון המוצע הוא <b>רתמה</b> (<code>harness</code>) — שכבה שיושבת בין הפריימוורק ל-API של המודל ומממשת שבע התנהגויות ליבה. <b>פרוטוקול פלט כלים</b> מכיר בכך שלכל כלי שני קהלים: הוא אורז יחד JSON מובנה ל-UI ולוגים, רינדור מותאם למודל, ותזכורות מוצמדות. <b>מצב שיחה</b> הופך את היסטוריית ההודעות לזרם אירועים שאפשר לשאול עליו שאילתות: כמה כשלי כלים היו? מה כבר נוסה? האם המודל בלולאה?</p>
+    <p><b>תזכורות מערכת</b> מוזרקות בשלוש רמות: זריעה בהודעת המערכת (כולל דוגמאות few-shot), הצמדה להודעות ולתגובות כלים, וקשירה לכלים ספציפיים כך שיצוצו רק כשהן רלוונטיות. את השלוש משלימות עוד ארבע התנהגויות:</p>
+    <div class="fact-box">
+      <h4>שבעת רכיבי הרתמה</h4>
+      <ul>
+        <li><b>Tool Output Protocol</b> — פלט תלת-שכבתי: JSON, רינדור למודל, תזכורות</li>
+        <li><b>Conversation State</b> — ההיסטוריה כזרם אירועים שאילתות</li>
+        <li><b>System Reminders</b> — הזרקה ברמת מערכת / הודעה / כלי</li>
+        <li><b>Stop Conditions</b> — מגבלות תורות, תקציב טוקנים, זיהוי השלמה, סף שגיאות</li>
+        <li><b>Tool Enforcement Rules</b> — רצף מחייב, אישורים, rate limiting, קומפקציה אוטומטית</li>
+        <li><b>Injection Queue</b> — תעדוף, איגוד ודה-דופליקציה של תזכורות</li>
+        <li><b>Hooks</b> — ארכיטקטורת פלאגינים ללוגיקה מותאמת</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>עוטפת, לא מחליפה</h2></div>
+    <p>העיקרון הארכיטקטוני חשוב לא פחות מהרכיבים: <b>"רתמה מכוונת בלי להחליף. היא עוטפת את לולאת הסוכן, צופה בשיחה, אוכפת כללים ומזריקה הקשר."</b> הרתמה לא באה במקום הפריימוורק — היא יושבת מעליו, אגנוסטית לפריימוורק, ומוסיפה בדיוק את מה שחסר. תור העצירה נעשה מודע להקשר, התזכורות מנוהלות בתור עם תעדוף ודה-דופליקציה, וה-<code>hooks</code> מאפשרים לכל צוות להגדיר תנאי עצירה, רינדור ולוגיקת הזרקה משלו.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>מרעיון למימוש</h2></div>
+    <p>זה לא נשאר מניפסט: המחבר בונה את הרתמה בפועל. הספסיפיקציה פתוחה ב-<code>github.com/Michaelliv/agent-harness</code>, ומימוש ראשון מעל <code>Vercel AI SDK</code> מתפתח ב-<code>agent-harness-ai-sdk</code>. הרעיון הזה — שכבה שצופה, אוכפת ומזריקה — הוא חוט השדרה של הסדרה כולה, והמאמרים הבאים (על הנדסת הקשר ותזכורות מערכת) מעמיקים בכל אחד מרכיביו.</p>
+  </section>
+
+  <div class="takeaways">
+    <h3>מה לקחת מכאן</h3>
+    <ol>
+      <li>לולאת הסוכן היא החלק הקל; העצירה, ההזרקה והאכיפה הם מה שקובע אם הסוכן יעבוד בפרודקשן.</li>
+      <li>תנאי עצירה חייבים להיות מודעים למצב השיחה — לא רק ספירת צעדים, אלא מה נוסה ומה נכשל.</li>
+      <li>לכל פלט כלי שני קהלים: JSON למכונה ורינדור קריא למודל. אל תערבבו ביניהם.</li>
+      <li>תייחסו להיסטוריית השיחה כזרם אירועים שאילתות — זה הבסיס לכל החלטת steering.</li>
+      <li>רתמה טובה עוטפת את הפריימוורק הקיים במקום להחליף אותו — framework-agnostic by design.</li>
+    </ol>
+  </div>
+
+  <div class="pagenav">
+    <a href="01-anatomy-of-agentic-systems.html"><span class="label">→ הקודם</span>אנטומיה של מערכות סוכניות</a>
+    <a href="03-context-engineering-open-call.html"><span class="label">הבא ←</span>להנדסת הקשר אין מנוע</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="display">מיכאל ליבשיץ · סוכני AI</div>
+      <small>סוכם ותורגם לעברית · יולי 2026</small>
+    </div>
+    <div><a href="https://michaellivs.com/blog/agent-harness/">למאמר המקורי באנגלית ←</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הנדסה-לאחור של ה-UI הגנרטיבי של Claude · מיכאל ליבשיץ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article-style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <span><a href="../index.html">→ חזרה לאינדקס</a> <span class="dot">●</span> michaellivs.com</span>
+      <span>13 במרץ 2026</span>
+    </div>
+    <div class="hero">
+      <span class="hero-kicker">כלים, סקילים וזיכרון<span class="sep">●</span>מאמר 11 מתוך 31</span>
+      <h1>הנדסה-לאחור של <em>ה-UI הגנרטיבי</em> של Claude</h1>
+      <div class="hero-en">Reverse-engineering Claude's generative UI</div>
+      <p class="hero-sub">איך Claude מצייר ווידג'טים אינטראקטיביים באמצע שיחה? ליבשיץ פירק את המנגנון — קריאת כלי שמחזירה HTML שמוזרק ישירות ל-DOM — ואז בנה מקבילה לסוכן טרמינל. המסקנה: הטכנולוגיה פשוטה; התחכום כולו בהנחיות העיצוב ובארכיטקטורת ה-streaming.</p>
+      <div class="hero-stats">
+        <div class="stat"><b>&lt;50ms</b><span>פתיחת חלון WKWebView עם Glimpse</span></div>
+        <div class="stat"><b>10</b><span>סקשנים ייחודיים בכל מערכת העיצוב של Anthropic</span></div>
+        <div class="stat"><b>~350</b><span>שורות TypeScript לכל ההרחבה</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>הגילוי: כלי, לא markdown</h2></div>
+    <p>Claude לא מטמיע HTML בתוך ה-markdown. הוא קורא לכלי בשם <code>show_widget</code> עם ארבעה פרמטרים: <code>i_have_seen_read_me</code> (בוליאני שמכריח אותו לקרוא הנחיות קודם), <code>title</code> ב-snake_case, <code>loading_messages</code> (1–4 הודעות המתנה), ו-<code>widget_code</code> — פרגמנט HTML גולמי, בלי DOCTYPE ובלי body. כש ליבשיץ שאל את Claude ישירות, המודל הודה: "Ha, yes! Caught me — it's not 'part of the markdown output' at all."</p>
+    <p>לפני הקריאה הראשונה, Claude מפעיל כלי <code>read_me</code> עם מודולים כמו <code>interactive</code>, <code>chart</code>, <code>mockup</code>, <code>art</code> או <code>diagram</code> — מערכת תיעוד עצלה שטוענת רק את תת-מערכת העיצוב הרלוונטית, במקום לשרוף טוקנים על כל ההנחיות בכל הודעה. זו חשיפה הדרגתית קלאסית, הפעם ברמת מערכת העיצוב.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>לא iframe — הזרקה ישירה ל-DOM</h2></div>
+    <p>ההוכחה הייתה בהתנהגות ה-streaming: הווידג'טים מצטיירים חיים תוך כדי שהמודל עוד כותב. "אם זה היה iframe בסנדבוקס, הוא היה חייב לחכות ל-HTML המלא לפני הרינדור." בפועל ה-HTML מוזרק ישירות ל-DOM של הדף, משתני CSS נפתרים מהמסמך ההורה, פונקציית <code>sendPrompt()</code> של הדף נגישה מהווידג'ט, ו-CSP מגביל טעינת ספריות ל-allowlist של CDN: <code>cdnjs.cloudflare.com</code>, <code>cdn.jsdelivr.net</code>, <code>unpkg.com</code>, <code>esm.sh</code>. בניגוד ל-Artifacts (תוצרים שנשמרים בין סשנים), הווידג'טים הם העשרה אפמרלית של השיחה, קשורה להודעה.</p>
+  </section>
+
+  <div class="pull">"UI גנרטיבי הוא בסך הכול הזרקת HTML מונעת-כלי — אבל המצוינות מגיעה מאלפי טוקנים של חוקי עיצוב."<small>Paraphrasing the article's key learning: the sophistication lies in the design guidelines, not the mechanism</small></div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>לבנות את זה לטרמינל: Glimpse</h2></div>
+    <p>טרמינל לא יכול לרנדר HTML אינטראקטיבי, ואף אחת מהאלטרנטיבות (פרוטוקולי תמונות, שרת web מקומי, קירוב TUI) לא מספקת. הפתרון: <code>Glimpse</code> — ספריית micro-UI נייטיבית ל-macOS שפותחת חלונות <code>WKWebView</code> בפחות מ-50ms, עם מנוע דפדפן מלא, תקשורת JSON דו-כיוונית, <code>setHTML()</code> להחלפת תוכן ו-<code>send(js)</code> להרצת JavaScript. ההרחבה ל-<code>pi</code> משקפת את הארכיטקטורה של Anthropic: <code>visualize_read_me</code> כטוען תיעוד עצל ו-<code>show_widget</code> שפותח חלון macOS נייטיבי.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>אתגר ה-streaming: מ-DOM thrashing ל-morphdom</h2></div>
+    <p>הגרסה הראשונה קראה ל-<code>setHTML()</code> על כל דלתא — reflow מלא של הדף כל 80ms והבהוב מורגש. הניסיון השני, החלפת <code>innerHTML</code> של root, עדיין היה קופצני כי כל הצאצאים נהרסים. הוספה נאיבית של צמתים חדשים נכשלה כי הדפדפן סוגר תגיות פתוחות אוטומטית בזמן פרסינג חלקי. הפתרון: <code>morphdom</code> — diffing של עצי DOM שמעדכן רק צמתים שהשתנו, עם אנימציית <code>_fadeIn</code> עדינה לאלמנטים חדשים. וכיוון ש-<code>innerHTML</code> לא מריץ סקריפטים, בסוף ה-streaming תגיות ה-script משוכפלות לאלמנטים טריים כדי להפעיל את <code>Chart.js</code> ומאזיני אירועים.</p>
+    <div class="fact-box">
+      <h4>זרימת ה-streaming המלאה</h4>
+      <ul>
+        <li><code>toolcall_start</code> — אתחול מצב הזרמה</li>
+        <li><code>toolcall_delta</code> — קריאת HTML חלקי עם debounce של 150ms; בפעם הראשונה נפתח חלון Glimpse, אחר כך morphdom מבצע diffing</li>
+        <li><code>toolcall_end</code> — עדכון תוכן סופי ואז <code>_runScripts()</code></li>
+        <li><code>execute()</code> — ממתין לאינטראקציית משתמש או timeout של 120 שניות, ומחזיר את התוצאה למודל</li>
+        <li>סה"כ: כ-350 שורות TypeScript בשני קבצים, תלויות: <code>glimpseui</code> ו-<code>morphdom</code></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>לחלץ את מערכת העיצוב של Anthropic</h2></div>
+    <p>דרך devtools ובקשת צירופי מודולים שונים, ליבשיץ שחזר את כל חמשת המודולים — 10 סקשנים ייחודיים שמרכיבים כל תשובה. בפנים: חוקי streaming-first (<code>style</code> קצר ← תוכן ← <code>script</code> אחרון, כדי שתוכן שימושי יופיע מוקדם), איסור על gradients, צללים ו-blur (מהבהבים בזמן diffs), איסור על הערות בקוד, שני משקלי גופן בלבד (400, 500), dark mode חובה, ומשתני CSS לכל הצבעים. פלטת הצבעים: תשעה סולמות (purple, teal, coral...) עם 7 דרגות כל אחד, מקסימום 2–3 סולמות לווידג'ט, וטקסט על רקע צבעוני חייב דרגת 800/900 מאותו סולם. יש גם תקציבי מורכבות לדיאגרמות (עד 5 מילים לכותרת משנה, עד 4 קופסאות לשכבה) והנחיות Chart.js מדויקות. הלקח המרכזי: הפשטות שבבסיס — והתחכום כולו בחוקים.</p>
+  </section>
+
+  <div class="takeaways">
+    <h3>מה לקחת מכאן</h3>
+    <ol>
+      <li>UI גנרטיבי הוא מנגנון פשוט — קריאת כלי שמחזירה HTML מוזרק ל-DOM; הערך נמצא בהנחיות העיצוב.</li>
+      <li>תיעוד עצל (read_me לפי מודול) מנצח system prompt ענק — טוענים ידע מתמחה רק לפי דרישה.</li>
+      <li>רינדור streaming חלק דורש DOM diffing (morphdom) — לא החלפה מלאה ולא הוספה נאיבית.</li>
+      <li>כלי כמו Glimpse מאפשר לטרמינל להישאר טרמינל ולקבל מנוע דפדפן אמיתי בפחות מ-50ms.</li>
+      <li>אירועי streaming מנורמלים (start/delta/end) הופכים את כל הדפוס לנייד בין ספקי מודלים.</li>
+    </ol>
+  </div>
+
+  <div class="pagenav">
+    <a href="10-ergonomic-coding-surfaces-for-agents.html"><span class="label">→ הקודם</span>משטחי קוד ארגונומיים</a>
+    <a href="12-multi-agent-context-transfer.html"><span class="label">הבא ←</span>העברת הקשר ברב-סוכני</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="display">מיכאל ליבשיץ · סוכני AI</div>
+      <small>סוכם ותורגם לעברית · יולי 2026</small>
+    </div>
+    <div><a href="https://michaellivs.com/blog/reverse-engineering-claude-generative-ui/">למאמר המקורי באנגלית ←</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

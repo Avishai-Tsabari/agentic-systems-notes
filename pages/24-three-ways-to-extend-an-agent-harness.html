@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>סקילים, פורקים וניתוח-עצמי: איך רתמות צומחות · מיכאל ליבשיץ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article-style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <span><a href="../index.html">→ חזרה לאינדקס</a> <span class="dot">●</span> michaellivs.com</span>
+      <span>22 בפברואר 2026</span>
+    </div>
+    <div class="hero">
+      <span class="hero-kicker">מיפוי האקוסיסטם<span class="sep">●</span>מאמר 24 מתוך 31</span>
+      <h1>סקילים, פורקים וניתוח-עצמי: איך <em>רתמות צומחות</em></h1>
+      <div class="hero-en">Skills, forks, and self-surgery: how agent harnesses grow</div>
+      <p class="hero-sub">כל רתמת סוכן מתחילה מארבעה כלי ליבה — read, write, edit, bash — והדרך שבה היא מתרחבת קובעת את מאזן הבטיחות, האוטונומיה והמורכבות. שלוש מערכות — Claude Code, NanoClaw ו-Pi — מייצגות שלוש פילוסופיות שונות על השאלה: איפה צריכה לשבת המורכבות?</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>Claude Code: הרכבה על פני התמחות</h2></div>
+    <p>Claude Code מתרחב דרך שלושה מנגנונים משלימים. <b>Skills</b> הם קובצי הוראות ב-Markdown שנטענים בעצלתיים רק כשהסוכן מזהה רלוונטיות — כך הקונטקסט נשאר רזה ("progressive disclosure"). <b>MCP</b> (Model Context Protocol) מחבר כלים חיצוניים דרך שרתים בלי לנפח את הליבה. ו-<b>Hooks</b> הם מערכת אירועים שיורה ב-17 נקודות במחזור החיים (SessionStart, PreToolUse, Stop, WorktreeCreate ועוד). ה-hooks עוצמתיים במיוחד: הם יכולים להריץ פקודות shell, פרומפטים ל-LLM, סוכנים שלמים עם גישה לכלים, ריצה אסינכרונית ברקע, התאמת regex והחזרת החלטות מובנות. הפילוסופיה: הרכבה עם מעקות בטיחות.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>NanoClaw: להרחיב את העטיפה, לא את הרתמה</h2></div>
+    <p>מאחר ש-Claude Code סגור, NanoClaw (~500 שורות TypeScript) בוחר גישה הפוכה: הוא <b>עוטף</b> את Claude Code בקונטיינרים, יורש את כל היכולות שלו, ומוסיף מלאות (malleability) ברמת העטיפה בלבד. ההרחבה קורית לא דרך PR-ים אלא דרך <b>לימוד Claude Code לשכתב את קוד העטיפה בעצמו</b> — למשל, הפקודה <code>/add-telegram</code> מלמדת אותו לשנות את <code>src/channels/telegram.ts</code>. התרומות הן skills שמתארים טרנספורמציות, וה-IPC משתמש ב-polling של קובצי JSON (<code>data/ipc/{folder}/messages/</code>) כל שנייה — נתן לניפוי דרך <code>cat</code>. ההימור: "ליבה גמישה" — תקן את הרתמה, והפוך את העטיפה טריוויאלית מספיק כדי שאפשר יהיה לייצר אותה מחדש.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>Pi: הסוכן מרחיב את עצמו</h2></div>
+    <p>Pi הולך רחוק יותר: הוא מאפשר לסוכן להרחיב את עצמו בזמן ריצה. הוא חולק את כלי הליבה של Claude Code, אבל תומך בהרצת TypeScript ישירות ככלי native (in-process), עם skills כקובצי הוראות on-demand. הבחירה הבולטת: Pi <b>דוחה את MCP</b> בכוונה, בגלל עלות הטוקנים — שרתי MCP פופולריים מזריקים 13-18 אלף טוקנים של תיאורי כלים לתוך הקונטקסט בכל סשן. ההרחבה קורית דרך כלי CLI, skills, או קוד TypeScript שנכתב בזמן ריצה. ההימור: "בטח במודל" — מקסימום אוטונומיה, מינימום עומס קוגניטיבי על הרתמה.</p>
+    <div class="fact-box">
+      <h4>המספרים והפרטים</h4>
+      <ul>
+        <li>NanoClaw: ~500 שורות TypeScript שעוטפות את Claude Code</li>
+        <li>עלות MCP: 13-18 אלף טוקנים של תיאורי כלים לכל סשן — הסיבה ש-Pi דוחה אותו</li>
+        <li>Claude Code hooks: 17 אירועים במחזור החיים</li>
+        <li>Marketplace של Claude Code: אינטגרציות מ-Stripe, Figma, Sentry</li>
+        <li>Pi: חבילות מופצות דרך npm ו-<code>pi.dev/packages</code></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>ציר הבטיחות-אוטונומיה, והמצע המשותף</h2></div>
+    <p>שלוש המערכות יושבות על ציר אחד: <b>Claude Code</b> (מובנה, שליטת מהנדס) ← <b>NanoClaw</b> (מבודד, התאמה אישית) ← <b>Pi</b> (מרחיב-עצמו, מקסימום אוטונומיה). אבל למרות ההבדלים הפילוסופיים, כולן מתכנסות לאותו מצע טכני: <b>קבצים ו-CLIs. לא frameworks, לא dependency injection.</b> הארכיטקטורה המנצחת דומה יותר לפילוסופיית Unix מאשר לעיצוב מבוסס-framework. הבחירה בין הגישות אינה שאלה של "מי צודק" אלא של מודל אמון: האם אתם מתעדפים שליטת מהנדס, התאמה אישית, או דחיפת גבולות היכולת של המודל?</p>
+  </section>
+
+  <div class="pull">"הרתמה צריכה לשקף את התשובה הזו. שום דבר מעבר."<small>"The harness should reflect that answer. Nothing more."</small></div>
+
+  <div class="takeaways">
+    <h3>מה לקחת מכאן</h3>
+    <ol>
+      <li>כל רתמה מתחילה מ-4 כלים (read/write/edit/bash); דרך ההרחבה קובעת בטיחות מול אוטונומיה.</li>
+      <li>Claude Code מרכיב דרך Skills, MCP ו-17 נקודות Hooks — הרכבה עם מעקות בטיחות.</li>
+      <li>NanoClaw מלמד את הסוכן לשכתב את העטיפה שלו עצמו — "ליבה גמישה" ב-500 שורות.</li>
+      <li>Pi נותן לסוכן להרחיב את עצמו ודוחה את MCP בגלל עלות של 13-18K טוקנים לסשן.</li>
+      <li>כולן מתכנסות לאותו מצע: קבצים ו-CLIs, פילוסופיית Unix — לא frameworks.</li>
+    </ol>
+  </div>
+
+  <div class="pagenav">
+    <a href="23-personal-ai-agents-compared.html"><span class="label">→ הקודם</span>אקוסיסטם ה-Claw</a>
+    <a href="25-the-llm-app-spectrum.html"><span class="label">הבא ←</span>ספקטרום אפליקציות ה-LLM</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="display">מיכאל ליבשיץ · סוכני AI</div>
+      <small>סוכם ותורגם לעברית · יולי 2026</small>
+    </div>
+    <div><a href="https://michaellivs.com/blog/three-ways-to-extend-an-agent-harness/">למאמר המקורי באנגלית ←</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

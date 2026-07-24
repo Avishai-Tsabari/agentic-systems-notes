@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>סקילים הם לא החדשנות · מיכאל ליבשיץ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article-style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <span><a href="../index.html">→ חזרה לאינדקס</a> <span class="dot">●</span> michaellivs.com</span>
+      <span>14 בינואר 2026</span>
+    </div>
+    <div class="hero">
+      <span class="hero-kicker">כלים, סקילים וזיכרון<span class="sep">●</span>מאמר 7 מתוך 31</span>
+      <h1>סקילים הם <em>לא החדשנות</em></h1>
+      <div class="hero-en">Skills aren't the innovation</div>
+      <p class="hero-sub">כולם שואלים איך "לאמץ סקילים" בפריימוורק שלהם — אבל זו השאלה הלא נכונה. סקילים הם בסך הכול קובצי markdown; החדשנות האמיתית היא progressive disclosure, דפוס ארכיטקטוני שכל צוות יכול לממש בכל פריימוורק תוך אחר צהריים.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>השאלה הלא נכונה</h2></div>
+    <p>מאז ש-Anthropic השיקה את הסקילים, מפתחים שואלים שוב ושוב את אותה שאלה: "איך אני מאמץ סקילים ב-<code>Mastra</code> / <code>LangChain</code> / <code>AI SDK</code>?" — כאילו מדובר בפורמט שצריך תמיכה רשמית. אבל סקילים הם "קובצי markdown עם חבילות אופציונליות מצורפות". פורמט הקובץ הוא לא החדשנות. השאלה הנכונה היא אחרת לגמרי: <b>"איך אני מממש <code>progressive disclosure</code>?"</b> — כלומר, חשיפה מדורגת של מידע לסוכן בדיוק כשהוא זקוק לו.</p>
+  </section>
+
+  <div class="pull">"אין הרבה מאחורי סקילים כפורמט קובץ. אבל יש הרבה מאוד מאחורי progressive disclosure."<small>"There isn't much to skills as a file format. But there's a lot to progressive disclosure."</small></div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>איך Claude Code עושה את זה בפועל</h2></div>
+    <p>ב-<code>Claude Code</code> הסקילים פועלים ברצף מדויק שממחיש את הדפוס: הם <b>לא נטענים מראש</b>. הסוכן רואה רק רג'יסטרי — שמות ותיאורים של סקילים, מטא-דאטה בלבד. ההנחיות המלאות נשארות מוסתרות עד שהסוכן בוחר להפעיל יכולת מסוימת, ורק אז הן מוזרקות להקשר. התוצאה: ההקשר נשאר רזה עד לרגע שבו היכולת באמת נדרשת.</p>
+    <p>המחבר מחבר את זה ישירות לדפוס מהמאמר הקודם: <b>"זהו Search → View → Use מיושם על יכולות סוכן"</b> — החיפוש הוא הרג'יסטרי, הצפייה היא טעינת ההנחיות, והשימוש הוא ההרצה.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>מימוש בכל פריימוורק — תוך אחר צהריים</h2></div>
+    <p>הנקודה המעשית החזקה של המאמר: הדפוס לא דורש שום פורמט קנייני, וכל צוות יכול לממש אותו בערך באחר צהריים אחד, בארבעה צעדים:</p>
+    <div class="fact-box">
+      <h4>מתכון progressive disclosure בארבעה צעדים</h4>
+      <ul>
+        <li><b>1.</b> ארגנו יכולות כסטים נפרדים של הנחיות (קובץ לכל יכולת)</li>
+        <li><b>2.</b> תנו לסוכן רג'יסטרי — מטא-דאטה בלבד: שמות ותיאורים</li>
+        <li><b>3.</b> הזריקו את ההנחיות המלאות רק ברגע ההפעלה</li>
+        <li><b>4.</b> הריצו את היכולת</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>ההקשר האסטרטגי: מי במעלה הזרם</h2></div>
+    <p>המאמר ממקם את הסקילים בתמונה הרחבה: Anthropic מקדמת אקוסיסטם של מושגים שלובים — <code>MCP</code>, <code>Claude Code</code>, סקילים — בדומה לאופן שבו התעשייה כולה אימצה בזמנו את פורמט ה-tool-calling של OpenAI. אבל פריימוורקים כמו <code>Mastra</code> ו-<code>LangChain</code> נמצאים "במורד הזרם" (downstream), והם לא חייבים לאמץ את פורמט הסקילים ככתבו וכלשונו. מה שכן שווה לאמץ — בכל פלטפורמה ובכל פריימוורק — הוא הדפוס הארכיטקטוני שמתחתיו. ההעדפה צריכה להיות תמיד לתבנית (progressive disclosure) על פני המפרט הטכני (markdown).</p>
+  </section>
+
+  <div class="takeaways">
+    <h3>מה לקחת מכאן</h3>
+    <ol>
+      <li>אל תשאלו "איך מאמצים סקילים" — תשאלו "איך מממשים progressive disclosure".</li>
+      <li>העיקרון: הסוכן רואה רג'יסטרי של שמות ותיאורים בלבד; ההנחיות המלאות נטענות רק בהפעלה.</li>
+      <li>זה Search → View → Use מיושם על יכולות סוכן, לא רק על אחזור מידע.</li>
+      <li>אפשר לממש את הדפוס בכל פריימוורק בארבעה צעדים — בערך אחר צהריים של עבודה.</li>
+      <li>אמצו דפוסים ארכיטקטוניים, לא פורמטים קנייניים — הפורמטים מתחלפים, הדפוס נשאר.</li>
+    </ol>
+  </div>
+
+  <div class="pagenav">
+    <a href="06-tool-design-is-all-about-the-flow.html"><span class="label">→ הקודם</span>עיצוב כלים הוא קודם כול זרימה</a>
+    <a href="08-knowledge-distillation-into-skills.html"><span class="label">הבא ←</span>זיקוק ידע לסקילים</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="display">מיכאל ליבשיץ · סוכני AI</div>
+      <small>סוכם ותורגם לעברית · יולי 2026</small>
+    </div>
+    <div><a href="https://michaellivs.com/blog/skills-arent-the-innovation/">למאמר המקורי באנגלית ←</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

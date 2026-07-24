@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>כל סוכני הקוד לטרמינל, בהשוואה · מיכאל ליבשיץ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article-style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <span><a href="../index.html">→ חזרה לאינדקס</a> <span class="dot">●</span> michaellivs.com</span>
+      <span>5 בפברואר 2026</span>
+    </div>
+    <div class="hero">
+      <span class="hero-kicker">מיפוי האקוסיסטם<span class="sep">●</span>מאמר 22 מתוך 31</span>
+      <h1>כל סוכני הקוד <em>לטרמינל</em>, בהשוואה</h1>
+      <div class="hero-en">Every CLI coding agent, compared</div>
+      <p class="hero-sub">המחבר ממפה 36 סוכני קוד לשורת הפקודה — מ-Gemini CLI ו-Claude Code ועד OpenCode ו-Aider — ומראה איך הטרמינל, ולא תוספי ה-IDE או צ'אטבוטים בווב, הפך לחזית הרצינית של פיתוח עם AI. ארבעה שחקנים שולטים, ולצידם שדה ענק של אלטרנטיבות קוד פתוח.</p>
+      <div class="hero-stats">
+        <div class="stat"><b>36</b><span>סוכני CLI ממופים</span></div>
+        <div class="stat"><b>97.5K</b><span>כוכבים ל-OpenCode</span></div>
+        <div class="stat"><b>650K</b><span>משתמשים חודשיים ל-OpenCode</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>הטרמינל הוא המקום שבו הסוכנים נהיו רציניים</h2></div>
+    <p>הטענה המרכזית חדה: לא תוספי IDE, לא צ'אטבוטים בווב — <b>ה-CLI</b> הוא החזית. אלה לא צעצועים: הם קוראים את הקודבייס, עורכים קבצים, מריצים טסטים, עושים commit, וחלקם רצים שעות בלי התערבות אנושית ואף מזמנים תת-סוכנים. תוך שנה נוצר אקוסיסטם שלם של 36 סוכני CLI, כשארבעה שולטים בשוק והשאר — קוד פתוח וכלים ייעודיים — ממלאים כל נישה אפשרית.</p>
+  </section>
+
+  <div class="pull">"הטרמינל הוא המקום שבו הסוכנים נהיו רציניים. לא תוספי IDE. לא צ'אטבוטים בווב. ה-CLI."<small>"The terminal is where agents got serious. Not IDE plugins. Not web chatbots. The CLI."</small></div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>ארבעת הגדולים</h2></div>
+    <p>מבין 36 הסוכנים, ארבעה בולטים — כל אחד מוביל בזווית אחרת:</p>
+    <ul>
+      <li><b>OpenCode</b> (97.5K כוכבים, TypeScript, MIT): האלטרנטיבה הפתוחה והחינמית ל-Claude Code, עם 650K משתמשים חודשיים ותמיכה ב-75+ ספקי מודלים. אימוץ הקהילה הגדול ביותר.</li>
+      <li><b>Claude Code</b> (64K כוכבים, TypeScript, קנייני): מערכת הפיצ'רים העשירה ביותר.</li>
+      <li><b>Gemini CLI</b> (93.6K כוכבים, Apache-2.0): ה-free tier הנדיב ביותר — 1,000 בקשות ליום וקונטקסט של מיליון טוקנים.</li>
+      <li><b>Codex CLI</b> (59K כוכבים, Rust, Apache-2.0): יתרון ביצועים בזכות Rust.</li>
+    </ul>
+    <p>מעבר לגדולים: OpenHands (67.5K כוכבים, גייסה 18.8M$), Aider (40.3K, חלוצת workflow git-native), Goose, Warp, Plandex (הביאה ענפי plan בסגנון git), ו-Pi — פילוסופיה של ליבה מינימלית (4 כלים) שנועדה ל-fork.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>מדדים ופיצ'רים: על מה משווים</h2></div>
+    <p>ההשוואה מתפרשת על פני מדדי ליבה (כוכבי GitHub, שפת תכנות, רישיון, free tier, תמיכה במודלים מקומיים) ויכולות מתקדמות. הגל האחרון של פיצ'רים הוסיף: תמיכת <code>LSP</code>, skills/תבניות פרומפט, מערכת <code>hooks</code> (pre/post), קלט קולי, checkpoints וענפים, תזמור מרובה-סוכנים ואינטגרציית tree-sitter.</p>
+    <div class="fact-box">
+      <h4>מספרים בולטים</h4>
+      <ul>
+        <li>סה"כ סוכני CLI בקטלוג: 36; מתזמרי-סוכנים נוספים: Claude Squad, Toad, Superset, Emdash</li>
+        <li>Gemini CLI free tier: 1,000 בקשות ליום, קונטקסט של מיליון טוקנים</li>
+        <li>Kilo Code: תמיכה ב-500+ מודלים; OpenCode: 75+ ספקי מודלים</li>
+        <li>AutoCodeRover: 0.70$ למשימה על SWE-bench</li>
+        <li>Warp קורא את כל קובצי הזיכרון: <code>WARP.md</code>, <code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>GEMINI.md</code></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>סנדבוקסינג: בלי Docker, תודה</h2></div>
+    <p>ממצא מפתח שמהדהד למאמרים הקודמים בסדרה: Claude Code ו-Codex CLI שניהם משתמשים בפרימיטיבים ברמת מערכת ההפעלה — <code>bubblewrap</code> ו-<code>Landlock + seccomp</code> בלינוקס, <code>Seatbelt</code> ב-macOS — בלי Docker. וזה חשוב: משתמשים לא יתקינו Docker רק כדי להריץ סוכן CLI. הרשת מאובטחת דרך allowlist של דומיינים או כבויה כברירת מחדל.</p>
+    <p>המלצות בחירה: לרוב הפיצ'רים — Claude Code או OpenCode; לחינמי — Gemini CLI; לאקוסיסטם OpenAI — Codex CLI; למודלים מקומיים — OpenCode, Aider או Kilo Code; לבניית סוכן משלכם — Pi כבסיס נקי ל-fork; לענפי plan — Plandex.</p>
+  </section>
+
+  <div class="takeaways">
+    <h3>מה לקחת מכאן</h3>
+    <ol>
+      <li>ה-CLI, לא ה-IDE ולא הווב, הוא החזית הרצינית של פיתוח עם AI — 36 סוכנים תוך שנה.</li>
+      <li>ארבעה שמתאימים לרוב האנשים: OpenCode (פתוח), Claude Code (פיצ'רים), Gemini CLI (חינם), Codex CLI (ביצועים).</li>
+      <li>OpenCode הפתיע את כולם: 97.5K כוכבים ו-650K משתמשים חודשיים כאלטרנטיבה חינמית.</li>
+      <li>הגל החדש: LSP, skills, hooks, קול, checkpoints ותזמור מרובה-סוכנים.</li>
+      <li>סוכני CLI מובילים נמנעים מ-Docker — פרימיטיבים של ה-OS זה מה שמשתמשים באמת יתקינו.</li>
+    </ol>
+  </div>
+
+  <div class="pagenav">
+    <a href="21-playing-ctf-with-claude.html"><span class="label">→ הקודם</span>CTF נגד Claude</a>
+    <a href="23-personal-ai-agents-compared.html"><span class="label">הבא ←</span>אקוסיסטם ה-Claw</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="display">מיכאל ליבשיץ · סוכני AI</div>
+      <small>סוכם ותורגם לעברית · יולי 2026</small>
+    </div>
+    <div><a href="https://michaellivs.com/blog/cli-coding-agents-compared/">למאמר המקורי באנגלית ←</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

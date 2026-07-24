@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הארכיטקטורה מאחורי מיליארד הדולר של Claude Code · מיכאל ליבשיץ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article-style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <span><a href="../index.html">→ חזרה לאינדקס</a> <span class="dot">●</span> michaellivs.com</span>
+      <span>30 בינואר 2026</span>
+    </div>
+    <div class="hero">
+      <span class="hero-kicker">היסודות · אנטומיה ורתמה<span class="sep">●</span>מאמר 5 מתוך 31</span>
+      <h1>הארכיטקטורה מאחורי <em>מיליארד הדולר</em> של Claude Code</h1>
+      <div class="hero-en">The architecture behind Claude Code's $1B run-rate</div>
+      <p class="hero-sub">איך מוצר שבנוי על ארבעה פרימיטיבים בלבד — read, write, edit ו-bash — הגיע ל-run-rate של מיליארד דולר? המאמר טוען שהמינימליזם הזה הוא לא פשרה אלא הארכיטקטורה עצמה: קבצים ו-CLI מנצחים כלים ייעודיים, וכל התעשייה מתכנסת לאותה מסקנה.</p>
+      <div class="hero-stats">
+        <div class="stat"><b>$1B</b><span>run-rate של Claude Code</span></div>
+        <div class="stat"><b>×3.5</b><span>מהירות ב-d0 של Vercel אחרי הפישוט</span></div>
+        <div class="stat"><b>100%</b><span>הצלחה (מ-80%) עם 37% פחות טוקנים</span></div>
+        <div class="stat"><b>$297</b><span>עלות API לעבודה בשווי $50K</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>האסימטריה: קריאה סולחת, כתיבה מענישה</h2></div>
+    <p>הטיעון המרכזי מזוקק למשפט אחד: <b>"קריאה סולחת לבורות בסכמה. כתיבה מענישה עליה."</b> פעולות קריאה מפשיטות מורכבות: אפשר לאחד את Slack, Jira ו-Postgres מאחורי שלושה כלים גנריים — <code>search()</code>, <code>get_details()</code>, <code>query()</code> — ולתת לשכבת התשתית לבלוע את ההבדלים בין ה-APIs. הסוכן נשאר נאיבי, וזה בסדר.</p>
+    <p>כתיבה, לעומת זאת, מתפוצצת. כלי <code>create_task</code> אחד דורש שדות ל-title, project_id, description, assignee_id, status, priority, due_date, labels, parent_task_id ו-estimated_hours. תכפילו את זה על פני 10 סוגי אובייקטים — פרויקטים, משימות, משתמשים, תגובות, תוויות, קבצים מצורפים, workflows, התראות, הרשאות, אינטגרציות — ותקבלו לפחות <b>21 כלים</b> (10 create, 10 update, 1 delete). ניסיונות לאחד יוצרים סכמות ענק שמציפות את הסוכן, או מסתירים את הסכמה ומייצרים שגיאות בלתי פוסקות על שמות שדות וולידציה.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>הפתרון: הכול קבצים, הכול bash</h2></div>
+    <p>במקום כלי כתיבה ייעודיים — ממדלים כתיבה כקבצים, עם ארבעה פרימיטיבים בלבד: <code>read</code>, <code>write</code>, <code>edit</code> ו-<code>list</code>. הסכמה הופכת לפורמט הקובץ עצמו (<code>JSON</code>, <code>YAML</code>, markdown), עדכונים חלקיים הופכים לעריכות פשוטות, ו-<code>bash</code> מוסיף בחינם עולם שלם של פעולות: העברה, העתקה, diff, ולידציה, טרנספורמציה.</p>
+    <p>מעל זה יושבים דפוסי developer tooling שמנתקים את ייצור הפלט מנכונות הפלט: <b>linters</b> תופסים בעיות מבניות, <b>formatters</b> מנרמלים, ניתוח סטטי מונע שגיאות סמנטיות, ו-schema validators אוכפים חוזים. ולאינטראקציה עם מערכות חיצוניות — כלי <code>CLI</code> עם דגל <code>--help</code> שמתעד את עצמו: הסוכן מגלה את הממשק דינמית (<code>progressive disclosure</code>, בדפוס Search → View → Use) במקום לשאת סכמות בהגדרות הכלים. CLI מנצח REST עטוף בפונקציות כי הוא תוכנן מלכתחילה למשתמשים שפועלים בלי הקשר מלא — בדיוק כמו סוכנים.</p>
+  </section>
+
+  <div class="pull">"קבצים ו-CLI הם לא מעקף. הם הארכיטקטורה."<small>"Files and CLIs aren't a workaround. They're the architecture."</small></div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>התעשייה מתכנסת</h2></div>
+    <p>הראיה החזקה ביותר היא שכולם מגיעים לאותה מסקנה בנפרד. כש-Vercel הפשיטו מסוכן הנתונים שלהם, <code>d0</code>, את הפרומפט-הנדסה הכבדה והכלים הייעודיים — התוצאות דיברו בעד עצמן. ואצל Anthropic, ניסוי ה-"Ralph Wiggum" — לולאת bash שנותנת ל-Claude לאטרט על העבודה של עצמו כשהמצב נשמר בקבצים וב-git — השלים עבודה חוזית בשווי $50,000 תמורת $297 בעלויות API.</p>
+    <div class="fact-box">
+      <h4>המספרים של d0 (Vercel) אחרי הפישוט</h4>
+      <ul>
+        <li>ביצוע מהיר פי 3.5</li>
+        <li>שיעור הצלחה 100% — עלייה מ-80%</li>
+        <li>37% פחות טוקנים, 42% פחות צעדים</li>
+        <li>Andrew Qu מ-Vercel: "ל-grep יש 50 שנה והוא עדיין עושה בדיוק מה שצריך. בנינו כלים ייעודיים למה ש-Unix כבר פתר"</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>למה סוכני טרמינל מנצחים</h2></div>
+    <p>סוכני טרמינל — <code>Claude Code</code>, <code>Codex CLI</code>, <code>OpenCode</code> — עוקפים את המקבילים שלהם ב-GUI וב-API עטוף מסיבה מבנית: הם פועלים כולם על קבצים, נשענים על כלי שורת פקודה קיימים (<code>git</code>, <code>npm</code>, <code>docker</code>, כלי ענן), נמנעים מהתפוצצות סכמות, ומטפלים במיליוני סוגי קבצים עם קומץ פרימיטיבים קומפוזביליים. גם רכישת <code>Bun</code> על ידי Anthropic, לצד חציית המיליארד של Claude Code, מסמנת את הכיוון: השקעה בפעולות קבצים מהירות ובפרימיטיבים של CLI — לא בעוד כלים ייעודיים לסוכנים.</p>
+  </section>
+
+  <div class="takeaways">
+    <h3>מה לקחת מכאן</h3>
+    <ol>
+      <li>קריאה סולחת לבורות בסכמה; כתיבה מענישה עליה — תכננו את צד הכתיבה סביב קבצים, לא סביב כלים ייעודיים.</li>
+      <li>ארבעה פרימיטיבים — read, write, edit, bash — מכסים את מה ש-21 כלי CRUD לא מצליחים.</li>
+      <li>נתקו ייצור מנכונות: linters, formatters ו-validators תופסים את השגיאות במקום להעמיס סכמות על הסוכן.</li>
+      <li>עדיפו CLI עם ‎<code>--help</code>‎ על REST עטוף — גילוי דינמי במקום סכמות קבועות בקונטקסט.</li>
+      <li>ההתכנסות של Vercel, Anthropic וסוכני הטרמינל מוכיחה: פשטות Unix-ית היא הפתרון, לא פתרון ביניים.</li>
+    </ol>
+  </div>
+
+  <div class="pagenav">
+    <a href="04-system-reminders-steering-agents.html"><span class="label">→ הקודם</span>תזכורות מערכת</a>
+    <a href="06-tool-design-is-all-about-the-flow.html"><span class="label">הבא ←</span>עיצוב כלים הוא קודם כול זרימה</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="display">מיכאל ליבשיץ · סוכני AI</div>
+      <small>סוכם ותורגם לעברית · יולי 2026</small>
+    </div>
+    <div><a href="https://michaellivs.com/blog/architecture-behind-claude-code/">למאמר המקורי באנגלית ←</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

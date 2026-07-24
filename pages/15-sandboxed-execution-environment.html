@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הנדסה-לאחור של הסנדבוקס של Claude · מיכאל ליבשיץ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article-style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <span><a href="../index.html">→ חזרה לאינדקס</a> <span class="dot">●</span> michaellivs.com</span>
+      <span>29 בנובמבר 2025</span>
+    </div>
+    <div class="hero">
+      <span class="hero-kicker">ארגזי חול וסודות<span class="sep">●</span>מאמר 15 מתוך 31</span>
+      <h1>הנדסה-לאחור של <em>הסנדבוקס</em> של Claude</h1>
+      <div class="hero-en">Reverse-engineering Claude's sandbox, then building my own</div>
+      <p class="hero-sub">מעטפת bash היא "מטא-כלי" — ממשק אחד, יכולת אינסופית — אבל היא דורשת בידוד רציני. ליבשיץ ביקש מ-Claude לחקור את הסביבה של עצמו, מיפה את הארכיטקטורה (gVisor, egress proxy עם JWT, מגבלות משאבים), ואז בנה סנדבוקס משלו ופרסם בנצ'מרקים.</p>
+      <div class="hero-stats">
+        <div class="stat"><b>439ms</b><span>cold start חציוני בסנדבוקס שנבנה</span></div>
+        <div class="stat"><b>3.5ms</b><span>זמן ריצת פקודה חציוני</span></div>
+        <div class="stat"><b>4</b><span>שכבות בידוד: gVisor, proxy, משאבים, קבצים</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>שני מסלולים: כלים או טרמינל</h2></div>
+    <p>בבניית סוכן יש הכרעה ארכיטקטונית בסיסית. מסלול ראשון: כלי נפרד לכל פעולה — שאילתת DB, חיפוש לוגים, טרנספורמציית נתונים — כל אחד עם סכמה, ולידציה וטיפול בשגיאות; זה לא מתרחב מעבר לקומץ פעולות. מסלול שני: לתת לסוכן מעטפת bash — <b>"A bash shell is a meta-tool. One interface, infinite capability"</b> — כל ערכת ה-Unix, Python, grep ו-curl, עם שפע דאטת אימון. Anthropic בחרה במסלול השני, ולכן נאלצה לפתור הכלה של הרצת קוד שרירותי.</p>
+    <p>הטריק המחקרי: "Claude הוא הכלי הטוב ביותר למשימה. אפשר פשוט לבקש ממנו לבדוק את הסביבה של עצמו."</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>מה נמצא בפנים</h2></div>
+    <p>החקירה חשפה תמונה מלאה: הסנדבוקס רץ על <code>gVisor</code> (זוהה לפי hostname בשם <code>runsc</code> וקרנל מתוארך ל-2016). תהליך PID 1 אינו bash אלא <code>/process_api</code> — בינארי מותאם שמאזין על פורט 2024, מרים shells ואוכף מגבלות משאבים. הסוכן רץ כ-root בתוך הסנדבוקס — הבידוד החזק של gVisor אומר של-root אין שום הרשאה מחוצה לו.</p>
+    <div class="fact-box">
+      <h4>האנטומיה של סנדבוקס Claude</h4>
+      <ul>
+        <li>משאבים: 9GB זיכרון זמין, 4 CPUs, מגבלת 4GB נאכפת בשכבת האפליקציה</li>
+        <li>רשת: כל התעבורה דרך egress proxy עם אימות JWT; הטוקן מכיל <code>allowed_hosts</code> (github.com, pypi.org, npmjs.org, crates.io...) ופג אחרי 4 שעות</li>
+        <li>קבצים: כתיבה רק ל-<code>/workspace</code> ו-<code>/mnt/user-data/outputs</code>; העלאות משתמש ב-read-only</li>
+        <li>אימג' מערכת של כ-7GB עם ffmpeg, ImageMagick, LaTeX, Playwright ו-LibreOffice</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="pull">"הרשת לא מנוטרלת — היא מבוקרת."<small>"Network isn't disabled, it's controlled."</small></div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>בחירת טכנולוגיה: למה gVisor ולא Firecracker</h2></div>
+    <p>המאמר משווה שלוש גישות. <code>Firecracker</code> (AWS Lambda): אתחול ב-~125ms, תקורת זיכרון ~5MB ובידוד VM אמיתי — אבל דורש גישת KVM ישירה, "non-starter" על nodes סטנדרטיים של Kubernetes. <code>Docker</code> רגיל: חולק קרנל עם המארח — לא מספיק לקוד לא-אמין. <code>gVisor</code>: "קרנל" שהוא תוכנית Go שמיירטת syscalls ב-userspace, רץ בכל מקום ש-Docker רץ, עם תקורת syscalls קלה (פי 2–10 בעומסים עתירי syscalls, זניח לסקריפטי Python ופקודות shell). ליבשיץ בחר gVisor — כמו Anthropic — כי פשטות תפעולית מנצחת עליונות טכנית כשה-latency ממילא מוסתר.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>הגנה לעומק: ארבע שכבות</h2></div>
+    <p>הארכיטקטורה שנבנתה (אימג' של ~200MB על בסיס <code>python:3.13-slim-bookworm</code>, עם <code>process_api.py</code> כ-PID 1) עומדת על ארבע שכבות בידוד: <b>(1)</b> gVisor כגבול הקשיח — גם קוד שנמלט פוגש קרנל מדומה ולא את המארח; <b>(2)</b> egress proxy עם allowlist מקודד ב-JWT — <code>curl https://pypi.org</code> מחזיר 200, <code>curl https://evil.com</code> מחזיר 403, כך ש-<code>pip install</code> עובד אבל אקספילטרציה חסומה; <b>(3)</b> מגבלות משאבים — 4GB זיכרון ו-4 ליבות; <b>(4)</b> mounts של מערכת קבצים — רק תיקיות ייעודיות ניתנות לכתיבה. הפלט מוזרם בזמן אמת דרך <code>SSE</code> מ-endpoint בשם <code>/exec/stream</code>.</p>
+    <p>בחירת מחזור החיים: קונטיינר per-session ולא pool מחומם מראש. ה-cold start (439ms חציוני, 594ms ב-p95) מוסתר מאחורי זמן ה-inference של המודל; אחריו כל פקודה רצה ב-3.5ms חציוני, עם ~24.6MB זיכרון לסשן — כלומר כ-40 סשנים מקבילים לכל GB של RAM, ו-latency שגדל ליניארית (9ms בחמישה סשנים, 13.1ms בעשרה).</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>ה-trade-offs שהתקבלו במודע</h2></div>
+    <p>ליבשיץ מפרט מה ויתר עליו ולמה: בלי pooling (10–50ms) כי ההסתרה מאחורי inference מספיקה; בלי snapshot/restore (יתרון של Firecracker, 5–25ms) עד שיידרש אתחול תת-שנייתי; proxy כתהליך נפרד במקום <code>network_mode: none</code> הפשוט — שווה את המורכבות בשביל pip ו-npm; ובלי GPU. השורה התחתונה למי שבונה סוכנים מריצי-קוד: סנדבוקס אינו אופציונלי, והתבנית המוכחת היא gVisor כגבול אבטחה קשיח, egress proxy במקום ניתוק רשת, וקונטיינרים per-session שמחביאים cold start מאחורי ה-LLM. הקוד שוחרר ב-github.com/Michaelliv/agentbox.</p>
+  </section>
+
+  <div class="takeaways">
+    <h3>מה לקחת מכאן</h3>
+    <ol>
+      <li>bash כמטא-כלי מנצח אוסף כלים בדידים — אבל מחייב הכלה אמיתית של קוד שרירותי.</li>
+      <li>אל תנטרלו רשת — שלטו בה: egress proxy עם allowlist ב-JWT מאפשר pip install וחוסם אקספילטרציה.</li>
+      <li>gVisor מנצח את Firecracker בפרקטיקה: רץ בכל מקום ש-Docker רץ, בלי דרישת KVM.</li>
+      <li>הגנה לעומק בארבע שכבות: קרנל userspace, בקרת רשת, מגבלות משאבים, ו-mounts מוגבלים.</li>
+      <li>cold start של ~440ms נעלם מאחורי זמן ה-inference — קונטיינר per-session הוא נקודת האיזון הנכונה.</li>
+    </ol>
+  </div>
+
+  <div class="pagenav">
+    <a href="14-claude-code-tasks-dependencies.html"><span class="label">→ הקודם</span>משימות ב-Claude Code</a>
+    <a href="16-sandboxing-ai-agents-2026.html"><span class="label">הבא ←</span>למה Anthropic ו-Vercel בחרו סנדבוקסים שונים</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="display">מיכאל ליבשיץ · סוכני AI</div>
+      <small>סוכם ותורגם לעברית · יולי 2026</small>
+    </div>
+    <div><a href="https://michaellivs.com/blog/sandboxed-execution-environment/">למאמר המקורי באנגלית ←</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

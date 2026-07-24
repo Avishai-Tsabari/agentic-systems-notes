@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מה 16 סוכנים שבנו קומפיילר C מלמדים על תיאום · מיכאל ליבשיץ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article-style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <span><a href="../index.html">→ חזרה לאינדקס</a> <span class="dot">●</span> michaellivs.com</span>
+      <span>6 בפברואר 2026</span>
+    </div>
+    <div class="hero">
+      <span class="hero-kicker">ריבוי סוכנים ותיאום<span class="sep">●</span>מאמר 13 מתוך 31</span>
+      <h1>מה 16 סוכנים שבנו <em>קומפיילר C</em> מלמדים על תיאום</h1>
+      <div class="hero-en">What 16 parallel agents building a C compiler teaches about coordination</div>
+      <p class="hero-sub">Anthropic הריצו 16 סוכני Claude על ריפוזיטורי Git משותף במשך שבועיים — והם בנו קומפיילר C ב-Rust שמקמפל את לינוקס. הלקח האמיתי אינו הקומפיילר, אלא שיטת התיאום: Git כפרימיטיב מבוזר, נעילות כקבצים, ו-harness שנכתב עבור המודל ולא עבור בני אדם.</p>
+      <div class="hero-stats">
+        <div class="stat"><b>100K</b><span>שורות קוד Rust שנוצרו</span></div>
+        <div class="stat"><b>99%</b><span>מעבר ב-GCC torture test suite</span></div>
+        <div class="stat"><b>$20K</b><span>עלות · 16 סוכנים · שבועיים</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>ההישג: קומפיילר אמיתי, לא צעצוע</h2></div>
+    <p>הניסוי של Anthropic העמיד 16 סוכני Claude על ריפוזיטורי משותף למשך שבועיים, בעלות של כ-20,000 דולר. התוצאה: קומפיילר C כתוב ב-<code>Rust</code> עם 100,000 שורות קוד, שעבר 99% ממבחני ה-torture של <code>GCC</code> וקימפל בהצלחה את <b>Linux 6.9, SQLite, PostgreSQL ו-FFmpeg</b>. בהקשר כלכלי, 20 אלף דולר הם זול להפליא מול חודשי עבודה של צוות הנדסה — או מול פרויקטים שפשוט לא היו קורים בכלל בגלל מגבלות משאבים.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>Git כפרימיטיב תיאום</h2></div>
+    <p>החידוש הארכיטקטוני: אין message queue, אין scheduler מרכזי, אין בחירת מנהיג. הסוכנים מתאמים דרך <code>Git</code> עצמו — תובעים משימות בכתיבת קובצי נעילה לתיקיות <code>current_tasks/</code> (למשל <code>parse_if_statement.txt</code>), וקונפליקטי merge משמשים זיהוי התנגשויות טבעי כששני סוכנים מנסים לתפוס את אותה משימה. המערכת רוכבת על הערבויות של Git כמערכת מבוזרת: זיהוי קונפליקטים, קומיטים אטומיים ומעקב היסטוריה. יכולת קריטית אחת אפשרה את הכול: Claude פותר קונפליקטי merge באופן אוטונומי — יכולת "לא טריוויאלית" שדורשת להבין את הכוונה מאחורי שני צדי ה-diff.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>צוואר הבקבוק של המשימה האחת</h2></div>
+    <p>וגם כאן הייתה נקודת שבירה: כשכל 16 הסוכנים התכנסו על "לבנות את קרנל לינוקס" כמשימה מונוליטית אחת, הם נתקלו באותם באגים, תיקנו אותם באופן עצמאי — ואז דרסו זה את העבודה של זה. <b>המקבילות קרסה לאפס.</b> הפתרון היה להשתמש ב-GCC כאורקל: רוב קובצי הקרנל קומפלו אקראית עם GCC, ורק תת-קבוצה הופנתה לקומפיילר של Claude — כך כשלים בודדו וסוכנים יכלו לעבוד על קבצים שונים במקביל. העיקרון הכללי: יעילות של סוכנים מקבילים תלויה ביכולת הפירוק של המשימה. להשליך עוד סוכנים על בעיה שאינה ניתנת לפירוק מחמיר את המצב, לא משפר אותו.</p>
+  </section>
+
+  <div class="pull">"כתבתי את ה-test harness הזה עבור Claude, לא עבור עצמי."<small>"I was writing this test harness for Claude and not for myself."</small></div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>קונטקסט כתשתית</h2></div>
+    <p>אולי הלקח העמוק ביותר: ה-harness תוכנן סביב האילוצים של Claude, לא סביב הרגלים של מפעיל אנושי. חלון הקונטקסט הוא המשאב היקר — וכל פרט בסביבת העבודה הותאם לכך.</p>
+    <div class="fact-box">
+      <h4>אופטימיזציות ה-harness</h4>
+      <ul>
+        <li>מזעור פלט מילולי כדי לשמר חלון קונטקסט</li>
+        <li>נתונים קריטיים נשמרו בקבצים לשליפה סלקטיבית — לא נשפכו ל-stdout</li>
+        <li>דגל <code>--fast</code> עם דגימה אקראית של 1–10% מהבדיקות, כדי שסוכנים לא יבזבזו שעות על ריצת suite מלאה</li>
+        <li>קונטיינרים טריים חייבו התמצאות מחדש — קובצי README ו-progress תוחזקו כדי שסוכן חדש יבין את המצב הנוכחי</li>
+      </ul>
+    </div>
+    <p>הדפוסים האלה כבר זולגים למוצר: agent teams הפכו לפיצ'ר של <code>Claude Code</code> שמאפשר תיאום peer-to-peer על codebase משותף. והתבניות ניידות — Git לתיאום, נעילות-קבצים לתביעת משימות, פירוק מבוסס-אורקל לבעיות מונוליטיות — ישימות למיקרו-שירותים, חבילות בדיקות, תיעוד וסקריפטי מיגרציה. הקומפיילר היה "המקרה הקשה"; בעיות שמתפרקות טוב יותר צפויות להשיג יעילות גבוהה עוד יותר.</p>
+  </section>
+
+  <div class="takeaways">
+    <h3>מה לקחת מכאן</h3>
+    <ol>
+      <li>Git הוא פרימיטיב תיאום מוכן: קונפליקטי merge הם זיהוי התנגשויות בחינם, בלי scheduler מרכזי.</li>
+      <li>מקבילות חיה ומתה על פירוק משימות — משימה מונוליטית אחת מקריסה 16 סוכנים לאפס תפוקה.</li>
+      <li>כשאין פירוק טבעי, מצאו אורקל (כמו GCC) שמאפשר לבודד כשלים ולפצל עבודה.</li>
+      <li>תכננו את ה-harness עבור המודל: פלט מינימלי, נתונים בקבצים, דגימת בדיקות, קובצי מצב להתמצאות.</li>
+      <li>$20K על קומפיילר שמקמפל לינוקס — הכלכלה של צוותי סוכנים כבר עובדת לטובת פרויקטים "בלתי אפשריים".</li>
+    </ol>
+  </div>
+
+  <div class="pagenav">
+    <a href="12-multi-agent-context-transfer.html"><span class="label">→ הקודם</span>העברת הקשר ברב-סוכני</a>
+    <a href="14-claude-code-tasks-dependencies.html"><span class="label">הבא ←</span>משימות ב-Claude Code</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="display">מיכאל ליבשיץ · סוכני AI</div>
+      <small>סוכם ותורגם לעברית · יולי 2026</small>
+    </div>
+    <div><a href="https://michaellivs.com/blog/agent-teams-built-a-c-compiler/">למאמר המקורי באנגלית ←</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

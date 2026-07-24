@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>napkin: מערכת זיכרון לסוכנים · מיכאל ליבשיץ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article-style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <span><a href="../index.html">→ חזרה לאינדקס</a> <span class="dot">●</span> michaellivs.com</span>
+      <span>16 במרץ 2026</span>
+    </div>
+    <div class="hero">
+      <span class="hero-kicker">כלים, סקילים וזיכרון<span class="sep">●</span>מאמר 9 מתוך 31</span>
+      <h1><em>napkin</em>: מערכת זיכרון לסוכנים</h1>
+      <div class="hero-en">Building napkin — a memory system for agents</div>
+      <p class="hero-sub">במקום לתת למודל embeddings קטן וטיפש לסנן מידע עבור מודל חכם, napkin נותנת לסוכן עצמו לנווט בבסיס ידע של קבצי markdown דרך ארבע רמות של חשיפה הדרגתית — בלי וקטורים, בלי pipeline של נתונים, והכול לוקאלי.</p>
+      <div class="hero-stats">
+        <div class="stat"><b>4</b><span>רמות חשיפה הדרגתית</span></div>
+        <div class="stat"><b>&lt;500</b><span>טוקנים בקונטקסט המוצמד</span></div>
+        <div class="stat"><b>3</b><span>תבניות סכמה מובנות</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>הבעיה עם RAG וקטורי</h2></div>
+    <p>מערכות <code>RAG</code> קלאסיות בנויות על פרדוקס: יש לנו מודל שפה עצום שמבין סמנטיקה לעומק, ואנחנו מדביקים לו מודל <code>embeddings</code> קטן ופחות מוכשר שמחליט עבורו איזה מידע הוא בכלל יראה. <b>ההחלטה הקריטית ביותר — מה רלוונטי — נעשית בידי המודל הלא-נכון.</b></p>
+    <p>ליבשיץ מודה שחיפוש וקטורי פותר בעיה אמיתית: לעזור למודל להבין את הטקסונומיה של קורפוס גדול. אבל המחיר גבוה — אסטרטגיות chunking, בחירת מודל embeddings, ריצות backfill, ותשתית שלמה שצריך לתחזק. <code>napkin</code> מציעה חלופה: לתת למודל החכם עצמו את מפת הידע, ולתת לו לנווט בעצמו.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>ארבע רמות של חשיפה הדרגתית</h2></div>
+    <p>הארכיטקטורה של napkin בנויה כסולם של ארבע רמות, שכל אחת מהן חושפת יותר מידע רק כשהסוכן בוחר להעמיק:</p>
+    <ul>
+      <li><b>רמה 0 — קונטקסט מוצמד (<code>NAPKIN.md</code>):</b> פתק קטן שנטען בכל סשן, מוגבל לפחות מ-500 טוקנים. מכיל מטרות פרויקט, קונבנציות והחלטות מפתח — מצפן לבסיס הידע.</li>
+      <li><b>רמה 1 — מפת מילות מפתח:</b> סקירה של כל ה-vault עם מבנה התיקיות, שנבנית בחילוץ <code>TF-IDF</code> משוקלל: כותרות מקבלות משקל פי 3, שמות קבצים פי 2, וטקסט גוף פי 1. מונחים נפוצים מדי מדוכאים כדי להבליט אוצר מילים ייחודי.</li>
+      <li><b>רמה 2 — חיפוש עם קטעים:</b> דירוג <code>BM25</code> עם ניקוד backlinks ומשקל לעדכניות. מוחזרות רק שורות ההתאמה עצמן, בלי הקשר מסביב — כדי לא להציף את חלון הקונטקסט.</li>
+      <li><b>רמה 3 — קריאה:</b> גישה לתוכן קובץ מלא דרך <code>napkin read</code>, אליה הסוכן מגיע רק מתוך בחירה מודעת אחרי ניווט ברמות הקודמות.</li>
+    </ul>
+  </section>
+
+  <div class="pull">"יש לך מודל שמבין סמנטיקה, ואתה מבריג עליו מודל קטן וטיפש יותר שמסנן מראש מידע לפני שהחכם בכלל רואה אותו."<small>"You have a model that understands semantics, and you bolt on a smaller, dumber model to pre-filter information before the smart one ever sees it."</small></div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>פסיכולוגיה של מודלים, לא של בני אדם</h2></div>
+    <p>פרט עיצובי מרתק: תוצאות החיפוש ברמה 2 מדורגות לפי ציון מספרי — אבל <b>הציון עצמו מוסתר מהמודל</b>. הסיבה היא תופעת העיגון המספרי (numerical anchoring): כשמודל רואה ציונים, הוא נוטה להיצמד אליהם במקום להפעיל שיקול דעת. "הציון מניע את הסדר, הסוכן פשוט לא רואה אותו." כל רמה גם כוללת רמזים שמכוונים את הסוכן איך להעמיק — חשיפה הדרגתית לא רק של מידע, אלא גם של תהליך העבודה עצמו.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>סכמות שמעצבות את הידע</h2></div>
+    <p>בלי מבנה מוגדר מראש, זיקוק ידע אוטומטי מייצר כאוס: "כל חילוץ נראה אחרת. אין טקסונומיה, אין frontmatter עקבי, אין נתיבי קבצים צפויים." לכן napkin מגיעה עם תבניות סכמה שמכתיבות מבנה — בהשראת עבודתו של אלכס שרשבסקי על גרפי ידע ספרותיים, שהראתה שסכמות ספציפיות לדומיין מעצבות מהותית את איכות החילוץ.</p>
+    <div class="fact-box">
+      <h4>שלוש התבניות המובנות</h4>
+      <ul>
+        <li><b>פרויקטי קוד:</b> תיקיות <code>decisions/</code>, <code>architecture/</code>, <code>guides/</code>, <code>changelog/</code> עם סכמות frontmatter כמו <code>status: proposed</code></li>
+        <li><b>מחקר:</b> מבנה של <code>papers/</code>, <code>concepts/</code>, <code>questions/</code>, <code>experiments/</code></li>
+        <li><b>אישי:</b> תיקיות <code>people/</code>, <code>projects/</code>, <code>areas/</code>, <code>daily/</code></li>
+        <li>הפורמט: vault של markdown תואם <code>Obsidian</code> בתיקיית <code>.napkin/</code> — פורמט, לא תלות; אין צורך להתקין Obsidian</li>
+        <li>התקנה: <code>npm install -g napkin-ai</code> או <code>pi install npm:napkin-ai</code> · קוד פתוח ב-github.com/Michaelliv/napkin</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>זיקוק אוטומטי כתוצר לוואי של עבודה</h2></div>
+    <p>הידע לא נאסף ידנית: תהליך זיקוק רץ ברקע על טיימרים ולוכד תובנות מהשיחות באופן אוטומטי, כשפקודת <code>/distill</code> זמינה גם להפעלה ידנית. הזיקוק חוקר את בסיס הידע הקיים ויוצר קישורים למידע רלוונטי, תוך שימוש בתבניות ה-vault לעיצוב הפלט. napkin נבנתה בעיקר עבור פלטפורמת הסוכנים <code>pi</code> — הזרקת קונטקסט בתחילת סשן, עיבוד רקע וטעינת כלים — ומשולבת גם ב-<code>Mercury</code> דרך הרחבת <code>@mercuryai/knowledge</code> עם זיקוק שעתי. העיקרון המנחה: כל החלטה ארכיטקטונית מחליפה כלליות בדיוק — napkin לא מנסה להיות אוניברסלית, אלא מצוינת בניהול ידע אישי וצוותי.</p>
+  </section>
+
+  <div class="takeaways">
+    <h3>מה לקחת מכאן</h3>
+    <ol>
+      <li>אל תיתן למודל embeddings קטן להחליט מה מודל חכם יראה — תן למודל החכם לנווט בעצמו.</li>
+      <li>חשיפה הדרגתית (pinned context ← מפת מילים ← חיפוש ← קריאה) חוסכת טוקנים ומשאירה את שיקול הדעת אצל הסוכן.</li>
+      <li>הסתר ציונים מספריים מהמודל: תן להם להניע את הסדר בלי לגרום לעיגון מספרי.</li>
+      <li>סכמות ותבניות לדומיין ספציפי הן מה שהופך זיקוק ידע אוטומטי מכאוס למבנה עקבי ובר-קישור.</li>
+      <li>זיכרון טוב נבנה כתוצר לוואי של עבודה — זיקוק אוטומטי ברקע, לא תהליך תיעוד ידני.</li>
+    </ol>
+  </div>
+
+  <div class="pagenav">
+    <a href="08-knowledge-distillation-into-skills.html"><span class="label">→ הקודם</span>זיקוק ידע לסקילים</a>
+    <a href="10-ergonomic-coding-surfaces-for-agents.html"><span class="label">הבא ←</span>משטחי קוד ארגונומיים (Code Mode)</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="display">מיכאל ליבשיץ · סוכני AI</div>
+      <small>סוכם ותורגם לעברית · יולי 2026</small>
+    </div>
+    <div><a href="https://michaellivs.com/blog/building-napkin-memory-system-for-agents/">למאמר המקורי באנגלית ←</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

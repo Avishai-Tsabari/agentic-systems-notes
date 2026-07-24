@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>psst v0.2.0: סביבות, סריקה ו-psst run · מיכאל ליבשיץ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article-style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <span><a href="../index.html">→ חזרה לאינדקס</a> <span class="dot">●</span> michaellivs.com</span>
+      <span>12 בינואר 2026</span>
+    </div>
+    <div class="hero">
+      <span class="hero-kicker">ארגזי חול וסודות<span class="sep">●</span>מאמר 20 מתוך 31</span>
+      <h1>psst v0.2.0: <em>סביבות, סריקה</em> ו-psst run</h1>
+      <div class="hero-en">psst v0.2.0: Environments, Scanning, and psst run</div>
+      <p class="hero-sub">psst נולד כפתרון נקודתי — לתת לסוכן להשתמש בסודות בלי לראות אותם. גרסה 0.2.0 הופכת אותו לתשתית עבודה שלמה: הזרקת כל ה-vault בפקודה אחת, סביבות dev/prod נפרדות, סריקת דליפות לפני commit, תיוג, ו-vault מקומי לכל פרויקט.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>psst run: כל ה-vault בפקודה אחת</h2></div>
+    <p>עד עכשיו התבנית הייתה למנות כל סוד במפורש: <code>psst SECRET -- command</code>. זה עובד יופי ל-<code>curl</code> בודד, אבל נהיה מסורבל כשפקודה אחת צריכה עשרה סודות. הפקודה החדשה <code>psst run</code> פותרת את זה:</p>
+    <p><code>psst run -- docker-compose up</code></p>
+    <p>כל הסודות ב-vault מוזרקים אוטומטית כמשתני סביבה של הפקודה. ה-command מקבל גישה מלאה — והסוכן, כמו תמיד, נשאר עיוור לערכים עצמם. זו בדיוק התבנית שכלים כמו docker-compose, מיגרציות ו-scripts של deploy צריכים.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>סביבות: אותו שם, ערכים שונים</h2></div>
+    <p>בעולם האמיתי יש מפתח Stripe לפיתוח ומפתח Stripe לפרודקשן, וניהול שני vaults נפרדים הוא מתכון לטעויות. v0.2.0 מוסיפה תמיכה מובנית בסביבות:</p>
+    <ul>
+      <li><code>psst set STRIPE_KEY --env dev</code> ו-<code>psst set STRIPE_KEY --env prod</code> — אותו שם סוד, ערך שונה לכל סביבה</li>
+      <li><code>psst run --env dev -- npm test</code> — הטסטים רצים עם מפתחות הפיתוח</li>
+      <li><code>psst run --env prod -- npm run deploy</code> — ה-deploy מקבל את מפתחות הפרודקשן</li>
+    </ul>
+    <p>ההפרדה בין סביבות עוברת לרמת הדגל, והקוד (וההנחיות לסוכן) נשארים זהים בכל הסביבות.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>סריקת סודות: ה-vault הופך לגלאי</h2></div>
+    <p>הפיצ'ר האלגנטי ביותר בגרסה: <code>psst scan .</code> סורק את הפרויקט ומאתר סודות לפני שהם מגיעים ל-git. הטריק הוא שבניגוד לסורקים גנריים שמחפשים תבניות regex של "משהו שנראה כמו מפתח", psst משתמש ב-<b>vault עצמו כתבנית זיהוי</b> — הוא יודע בדיוק אילו ערכים הם סודות שלכם, ובודק אם מישהו מהם מופיע בקוד. הפקודה <code>psst install-hook</code> מתקינה git hook שמריץ את הסריקה אוטומטית לפני כל commit.</p>
+    <div class="fact-box">
+      <h4>כל החדש ב-v0.2.0</h4>
+      <ul>
+        <li><code>psst run -- cmd</code> — הזרקת כל סודות ה-vault לסביבת הפקודה</li>
+        <li><code>--env dev / --env prod</code> — אותם שמות סודות עם ערכים שונים לכל סביבה</li>
+        <li><code>psst scan .</code> — איתור דליפות בקוד על בסיס תוכן ה-vault עצמו</li>
+        <li><code>psst install-hook</code> — סריקה אוטומטית לפני כל commit</li>
+        <li><code>psst tag</code> + <code>psst list --tag</code> — ארגון אוספי סודות גדולים בתגיות</li>
+        <li>vault מקומי מוצפן ב-<code>.psst/vault.json</code> בכל פרויקט</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>תיוג ו-vault מקומי לפרויקט</h2></div>
+    <p>שני שיפורים משלימים סוגרים את התמונה. <b>תיוג</b> נותן סדר באוספים גדולים: <code>psst tag STRIPE_KEY payment api</code> מצמיד תגיות לסוד, ו-<code>psst list --tag payment</code> שולף את כל סודות התשלומים במכה. <b>Vault מקומי</b> משנה את מודל האחסון: במקום קונפיגורציה גלובלית אחת, כל פרויקט מחזיק vault מוצפן משלו ב-<code>.psst/vault.json</code> — מה שמאפשר גם להכניס אותו ל-version control באופן סלקטיבי, כי התוכן ממילא מוצפן.</p>
+    <p>המסלול של psst בשלוש גרסאות מספר סיפור על אבולוציה של כלי dev: מפתרון של בעיה אחת (הזרקה), דרך סתימת חורים (מיסוך), ועד workflow שלם — סביבות, סריקה, ארגון. והעיקרון לא זז מילימטר.</p>
+  </section>
+
+  <div class="pull">"הסוכנים מתזמרים, הסודות נשארים בלתי-נראים."<small>"Agents orchestrate, secrets stay invisible."</small></div>
+
+  <div class="takeaways">
+    <h3>מה לקחת מכאן</h3>
+    <ol>
+      <li><code>psst run</code> מזריק את כל ה-vault לפקודה אחת — התבנית הנכונה לכלים מרובי-סודות כמו docker-compose.</li>
+      <li>סביבות dev/prod צריכות להיות דגל, לא שני vaults — אותו שם סוד, ערך שונה לכל סביבה.</li>
+      <li>ה-vault שלכם הוא גלאי הדליפות המדויק ביותר: הוא יודע בדיוק מה סוד אצלכם.</li>
+      <li>git hook שסורק לפני commit הופך אבטחה מהחלטה לאוטומציה.</li>
+      <li>כלי אבטחה מנצח כשהוא צומח לכיוון ה-workflow של המשתמש בלי לוותר על העיקרון המרכזי.</li>
+    </ol>
+  </div>
+
+  <div class="pagenav">
+    <a href="19-psst-v013.html"><span class="label">→ הקודם</span>psst v0.1.3</a>
+    <a href="21-playing-ctf-with-claude.html"><span class="label">הבא ←</span>CTF נגד Claude</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="display">מיכאל ליבשיץ · סוכני AI</div>
+      <small>סוכם ותורגם לעברית · יולי 2026</small>
+    </div>
+    <div><a href="https://michaellivs.com/blog/psst-v020/">למאמר המקורי באנגלית ←</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
